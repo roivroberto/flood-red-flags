@@ -1,0 +1,18 @@
+All projects:         248,220
+Scoring pool:             860
+Label groups:              38 (including not_found)
+  with contract ID:        37
+  inside the pool:         37
+
+Label groups in the pool, by contractor family (these are your folds):
+family
+Contractor A    16
+Contractor B     8
+Contractor C     5
+Contractor D     2
+Contractor E     2
+Contractor F     2
+Contractor G     1
+Contractor H     1
+
+Not found rows (no contract ID): [35]

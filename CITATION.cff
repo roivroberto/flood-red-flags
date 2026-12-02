@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "flood-red-flags: do red flags recover COA-named flood control projects?"
+type: software
+authors:
+  - alias: "roivroberto"
+repository-code: "https://github.com/roivroberto/flood-red-flags"
+license: MIT
+abstract: >-
+  Tests whether simple red flag rules on Philippine flood control project records
+  find the projects that COA named in fraud audit reports, against random and
+  budget baselines. It measures agreement with COA's choice of what to audit. It
+  does not accuse anyone.
+keywords:
+  - public procurement
+  - red flags
+  - flood control
+  - Philippines
