@@ -4,3 +4,5 @@ duckdb>=1.0
 pytest>=8
 scipy>=1.11
 matplotlib>=3.8
+scikit-learn>=1.4
+networkx>=3.2
