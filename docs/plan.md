@@ -122,7 +122,7 @@ Caveat: these features were chosen knowing the labels sit with a few dominant co
 
 COA's fraud audit covered every flood control project of Bulacan 1st DEO in the window. Being named depends on what COA reached first and what the press reported. The stage has two analyses.
 
-1. Matched controls. Each labeled project is matched to unlabeled projects of the same office and year with similar budget. A permutation test asks whether a flag score separates labeled projects from their matches. This extends the version 1 within-band test and is the core question of the repo.
+1. Matched controls. Each labeled project is matched to unlabeled projects of the same office and year with similar budget. A permutation test asks whether a flag score separates labeled projects from their matches. This extends the within-band test of the rule test and is the core question of the repo.
 2. Rosenbaum bounds on the matched test from analysis 1. Gamma is the odds that matching missed a hidden factor. For each gamma the bound gives a p value, and the result is the gamma at which the test stops being significant. It bounds selection on unobserved factors. It cannot separate being named from being fraudulent.
 
 ### Step 6. Write-up and release materials
