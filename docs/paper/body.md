@@ -119,4 +119,4 @@ Raw data and private files are not in the repo. Get the DPWH parquet and the Phi
 
 A re-run of all of these on 3 December 2026 reproduced the committed result files exactly. Each stage has a plain explanation in `docs/explain/`.
 
-The contractor key in `data/contractor_key.csv` is hashed. Hashing hides names. It does not make a contractor anonymous. PhilGEPS contractor IDs are short numbers, so anyone can hash every possible ID and match the key, with no data file needed. Publishing the key lets a reader recover which real contractor each code stands for.
+The contractor key built at `data/contractor_key.csv` is hashed and kept out of the repo. Hashing hides names. It does not make a contractor anonymous. PhilGEPS contractor IDs are short numbers, so anyone can hash every possible ID and match the key, with no data file needed. Publishing it would let a reader recover which real contractor each code stands for.

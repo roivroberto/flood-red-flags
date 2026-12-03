@@ -5,7 +5,7 @@
 - `docs/paper.md`, a short paper built by `python -m flood.make_paper` from `docs/paper/body.md` and the result files.
 - `docs/datasheet.md` for the answer key and `docs/model-cards/` for each fitted model.
 - `docs/explorer/index.html`, a static page where a reader picks a method and a cut-off.
-- `data/contractor_key.csv`, a hashed contractor key.
+- `flood/contractor_key.py`, which builds a hashed contractor key at `data/contractor_key.csv`. The key stays out of git because hashing can be reversed.
 
 ## How the paper is built
 

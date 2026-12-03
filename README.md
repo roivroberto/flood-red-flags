@@ -99,7 +99,7 @@ python -m flood.make_paper                      # rebuilds docs/paper.md
 
 The other version 2 stages have one command each, listed in the table at the end of [docs/paper.md](docs/paper.md). Stages 3 and 5 also need the PhilGEPS extract in `data/raw/`.
 
-Contractors appear as codes, with Contractor A holding the most audited projects. The file that maps codes to names is not published. Without it the commands use the hashed key in `data/contractor_key.csv`, which reproduces the family tables on the 860-project pool. Version 1 tables may differ for families the key does not cover. The other result files and figures each have one command, listed in [docs/methods.md](docs/methods.md).
+Contractors appear as codes, with Contractor A holding the most audited projects. The file that maps codes to names is not published. Without it the commands use a local hashed key, `data/contractor_key.csv`, which is not in the repo. Build it with `python -m flood.contractor_key data/raw/dpwh.parquet`. It reproduces the family tables on the 860-project pool. Version 1 tables may differ for families the key does not cover. The other result files and figures each have one command, listed in [docs/methods.md](docs/methods.md).
 
 ## Data, license and corrections
 

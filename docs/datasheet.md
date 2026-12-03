@@ -43,7 +43,7 @@ Datasheet for the 42 hand-built groups of flood control projects that COA fraud 
 
 ## Distribution and privacy
 
-The repo is private. The hashed key in `data/contractor_key.csv` maps hashed PhilGEPS contractor IDs to family letters. Hashing hides names. It does not make a contractor anonymous. PhilGEPS IDs are short numbers, so anyone can hash every possible ID and match the key. Do not publish the key if the codes must stay anonymous.
+The repo is private. The hashed key built at `data/contractor_key.csv` is kept out of git. It maps hashed PhilGEPS contractor IDs to family letters. Hashing hides names. It does not make a contractor anonymous. PhilGEPS IDs are short numbers, so anyone can hash every possible ID and match the key. Do not publish it if the codes must stay anonymous.
 
 ## Maintenance
 
