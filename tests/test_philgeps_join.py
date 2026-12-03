@@ -33,3 +33,17 @@ def test_match_kinds():
     assert out["24CC0002"] == "B"
     assert out["24CC0003"] == "C"
     assert out["24CC0004"] == "none"
+
+
+def test_title_key_wins():
+    dpwh = pd.DataFrame({"contractId": ["25CC0016"], "budget": [1.0], "description": ["x"]})
+    phil = pd.DataFrame(
+        {
+            "contract_no": [None],
+            "notice_title": ["25CC0016-Construction of Drainage Canal"],
+            "award_title": [None],
+            "approved_budget": [9.0],
+            "contract_amount": [None],
+        }
+    )
+    assert match_projects(dpwh, phil)["match"].iloc[0] == "T"

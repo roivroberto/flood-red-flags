@@ -3,6 +3,8 @@
 The PhilGEPS mirror (BetterGov, Hugging Face `bettergovph/philgeps-v2`,
 typed layer) has no DPWH contract ID. Three keys are tried, strongest first:
 
+  T. the DPWH contract ID is the first token of the notice or award title
+     (titles read "25CC0016-Construction of ..."). Found in the pilot to cover 96%.
   A. contract number equals the DPWH contract ID
   B. amount within 1% and title words overlap (Jaccard 0.3 or more)
   C. amount within 1% only (weak, counted but reported apart)
@@ -36,6 +38,11 @@ def norm_id(x) -> str:
     return re.sub(r"[^A-Z0-9]", "", str(x).upper())
 
 
+def title_id(text) -> str | None:
+    m = re.match(r"\s*(\d{2}[A-Z]{2}\d{4})", str(text).upper())
+    return m.group(1) if m else None
+
+
 def tokens(text) -> set[str]:
     words = re.findall(r"[A-Z0-9]{4,}", str(text).upper())
     return {w for w in words if w not in STOP}
@@ -55,11 +62,14 @@ def match_projects(dpwh: pd.DataFrame, phil: pd.DataFrame, tol: float = 0.01) ->
     p["_tok"] = (p["notice_title"].fillna("") + " " + p["award_title"].fillna("")).map(tokens)
     amounts = np.sort(np.concatenate([p["approved_budget"].dropna().astype(float).to_numpy(), p["contract_amount"].dropna().astype(float).to_numpy()]))
     by_cno = p.groupby("_cno").size()
+    title_ids = set(p["notice_title"].fillna("").map(title_id).dropna()) | set(p["award_title"].fillna("").map(title_id).dropna())
     rows = []
     for _, r in dpwh.iterrows():
         cid = norm_id(r["contractId"])
         kind = "none"
-        if cid and cid in by_cno.index:
+        if cid and cid in title_ids:
+            kind = "T"
+        elif cid and cid in by_cno.index:
             kind = "A"
         else:
             lo, hi = r["budget"] * (1 - tol), r["budget"] * (1 + tol)
@@ -97,11 +107,11 @@ def main(dpwh_path: str, phil_path: str) -> None:
     print(f"PhilGEPS rows kept (Bulacan DPWH entities): {len(phil):,}")
     print(phil["procuring_entity_name"].value_counts().head(10).to_string())
 
-    out = ["# PhilGEPS join pilot", "", f"Run on {len(lab)} labeled pool projects and {len(rnd)} random unlabeled pool projects.", "", "| Group | n | A | B | C | none |", "|---|---|---|---|---|---|"]
+    out = ["# PhilGEPS join pilot", "", f"Run on {len(lab)} labeled pool projects and {len(rnd)} random unlabeled pool projects.", "", "| Group | n | T | A | B | C | none |", "|---|---|---|---|---|---|---|"]
     for name, part in (("labeled", lab), ("random", rnd)):
         m = match_projects(part, phil)["match"].value_counts()
-        out.append(f"| {name} | {len(part)} | " + " | ".join(str(int(m.get(k, 0))) for k in ("A", "B", "C", "none")) + " |")
-    out += ["", "A: contract number equals contract ID. B: amount within 1% and title overlap. C: amount within 1% only.", ""]
+        out.append(f"| {name} | {len(part)} | " + " | ".join(str(int(m.get(k, 0))) for k in ("T", "A", "B", "C", "none")) + " |")
+    out += ["", "T: contract ID is the first token of a title. A: contract number equals contract ID. B: amount within 1% and title overlap. C: amount within 1% only.", ""]
     (ROOT / "results" / "philgeps_pilot.md").write_text("\n".join(out))
     print("\n".join(out))
 
