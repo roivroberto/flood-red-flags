@@ -30,3 +30,7 @@ d) Duplicate groups. No contract ID appears in two groups, and the label file ha
 - Primary endpoint labels stay the 42 hand-built groups. The pipeline confirmed 39 of 42 and found 3 groups for human review. None were added as labels.
 - The leave-one-office-out gate (15 groups outside Bulacan 1st DEO) failed with 0 groups. The split is reported as infeasible.
 - The human-sample step covered all 3 new groups, since fewer than 30 exist. They stay unconfirmed.
+
+## 3 Dec 2026, stage 2 implementation choices
+
+Fixed in code before the full benchmark ran: four family folds (A, B, C, all others), logistic C=0.1, boosted trees of depth 2 with 100 rounds, 300 random tie-breaks, 500 bootstrap draws, 200 placebo sets. The better learner for PU bagging was picked by the k=50 point estimate, so the PU row is exploratory. Planned duration was dropped because it is not known at award. A smoke run of three methods used these settings first.
