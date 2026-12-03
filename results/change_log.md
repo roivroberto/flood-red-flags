@@ -34,3 +34,7 @@ d) Duplicate groups. No contract ID appears in two groups, and the label file ha
 ## 3 Dec 2026, stage 2 implementation choices
 
 Fixed in code before the full benchmark ran: four family folds (A, B, C, all others), logistic C=0.1, boosted trees of depth 2 with 100 rounds, 300 random tie-breaks, 500 bootstrap draws, 200 placebo sets. The better learner for PU bagging was picked by the k=50 point estimate, so the PU row is exploratory. Planned duration was dropped because it is not known at award. A smoke run of three methods used these settings first.
+
+## 3 Dec 2026, stage 3 wording
+
+The wording of `docs/bid-stage-flags.md` was shortened for readability after it was committed and before scoring. No definition or cut-off changed. Flags 1 and 2 never fire in this pool. They stay in the index as defined.
