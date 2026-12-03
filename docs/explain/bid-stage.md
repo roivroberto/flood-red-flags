@@ -10,7 +10,7 @@ The BetterGov mirror of PhilGEPS has 18.5 million rows. It has no bidder counts,
 
 ## The six flags
 
-Defined in `docs/bid-stage-flags.md` and committed before any scoring. They are non-competitive mode, short advertisement, award near budget, dominant winner, award batch and late award publication.
+[The flag definitions](../bid-stage-flags.md) were committed before any scoring. They are non-competitive mode, short advertisement, award near budget, dominant winner, award batch and late award publication.
 
 ## What happened
 

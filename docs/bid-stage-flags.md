@@ -1,6 +1,6 @@
 # Bid-stage flags: definitions
 
-Fixed in git before any bid-stage flag is scored against labels. The source is the BetterGov PhilGEPS mirror (Hugging Face `bettergovph/philgeps-v2`). Projects join by the DPWH contract ID at the start of the notice title (`flood/philgeps_join.py`). The mirror has no bidder counts, so a single-bidder flag is not possible. This index is adapted from the IMF working paper's flags. It is not a replication.
+Fixed in git before any bid-stage flag is scored against labels. The source is the BetterGov PhilGEPS mirror (Hugging Face `bettergovph/philgeps-v2`). Projects join by the DPWH contract ID at the start of the notice title (`flood/philgeps_join.py`). The mirror has no bidder counts, so a single-bidder flag is not possible. This index is adapted from the flags in an [IMF working paper](https://www.elibrary.imf.org/view/journals/001/2022/094/article-A001-en.xml). It is not a replication.
 
 The file repeats rows for one notice. Rows are first reduced to one per bid reference number. If a contract has several notices, the notice with an award is used. Failed and cancelled notices count only toward the extra column below.
 

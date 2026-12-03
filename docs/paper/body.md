@@ -30,13 +30,13 @@ Baselines: random order, budget sort, repeated budget, biggest contractor, and t
 
 **Primary endpoint, fixed in git before any model ran.** The endpoint is a paired difference in recall at k = 50. It compares the better fitted model with budget sort under the family split. The test flips the sign of each group's paired difference. It accounts for choosing the better of two models. A bootstrap resamples label groups and refits each model on every draw.
 
-**Chosen after the plan, before the full run.** The plan did not fix the fold layout, model settings, tie-break count or bootstrap size. They were set in code before the full benchmark ran, after a three-method smoke run with the same settings. `results/change_log.md` records this.
+**Chosen after the plan, before the full run.** The plan did not fix the fold layout, model settings, tie-break count or bootstrap size. They were set in code before the full benchmark ran, after a three-method smoke run with the same settings. [The change log](../../results/change_log.md) records this.
 
 **Everything else is exploratory.** That includes every other row of every table.
 
 **Matched controls.** Each named contract is paired with up to five unnamed pool projects of the same year and a budget within 3%. A permutation test inside each matched set asks whether the named project scores higher than its pairs. Rosenbaum bounds then ask how strong a hidden factor would need to be to explain the result away. The bound uses the odds ratio Gamma. A Gamma near 1 means a small hidden bias would erase the result.
 
-**Bid-stage flags.** Six flags were defined in a file committed before any scoring. They are non-competitive mode, short advertisement, award near budget, dominant winner, award batch and late award publication. The index is the sum. It is adapted from an IMF working paper on procurement red flags and is not a replication. The mirror has no bidder counts, so a single-bidder flag is not possible.
+**Bid-stage flags.** Six flags were defined in a file committed before any scoring. They are non-competitive mode, short advertisement, award near budget, dominant winner, award batch and late award publication. The index is the sum. It is adapted from the IMF working paper cited in the related work and is not a replication. The mirror has no bidder counts, so a single-bidder flag is not possible.
 
 **Network features.** The graph links offices and contractors, and joint ventures link their members. A project's features use only projects that started before its start month. A test checks this rule on a small graph.
 
@@ -84,24 +84,21 @@ A graph of offices and contractors from 248,220 projects adds six features, each
 
 {{section:results/matched_controls.md#all candidates, budget within 3% (50 matched sets, 42 groups)}}
 
-Named projects score higher than look-alikes of the same year and a budget within 3% on rule 1, contractor share and same-start-date count. The budget check row shows no imbalance. A first run used a 10% budget tolerance. Its budget check row showed labeled projects at slightly higher budgets, so the tolerance was tightened to 3% after seeing results. Both runs are in `results/matched_controls.md`, and the conclusions agree. Rosenbaum bounds ask how much hidden selection a result can absorb.
+Named projects score higher than look-alikes of the same year and a budget within 3% on rule 1, contractor share and same-start-date count. The budget check row shows no imbalance. A first run used a 10% budget tolerance. Its budget check row showed labeled projects at slightly higher budgets, so the tolerance was tightened to 3% after seeing results. [The matched-control results](../../results/matched_controls.md) show both runs, and the conclusions agree. Rosenbaum bounds ask how much hidden selection a result can absorb.
 
 {{section:results/bounds.md#unambiguous groups, budget within 3% (35 matched sets)}}
 
 The dominant winner flag survives hidden bias of about 3 to 4 in odds. Same start date count survives only up to about 1.4 to 1.7. The other scores are fragile.
 
-### 4.8 Why the size sort wins
+### 4.8 Why the size sort wins, and what the null result means
 
-Large contracts draw audits, hearings and news coverage. A label built from that coverage inherits the tilt. The size sort agrees with the tilt, not with a hidden feature of the projects. The matched controls remove size by design, and the simple flags then show some separation. That separation is real in these data. It does not carry a project to the top 50 of 860.
+Audits and news coverage probably favor large contracts, so a label built from them inherits that tilt. The size sort agrees with the tilt, not with a hidden feature of the projects. The matched controls remove size by design, and the simple flags then show some separation. That separation does not carry a project into the top 50 of 860.
 
-### 4.9 How to read the negative result
+The null result has three possible readings. The flags may carry no information. The labels may be too few to show a small gain, since the data could detect about 8 groups and no less. Or the labels may reflect auditor choice, which the flags cannot predict. The real result sits inside the placebo range. The matched controls show that the first reading is not the whole story. The third cannot be tested with these labels.
 
-A negative result here has three possible meanings. The flags may carry no information. The labels may be too few to see a small gain. Or the labels may reflect auditor choice, which the flags cannot predict. The data could detect a gain of about 8 groups or more, and a smaller gain stays possible. The real result sits inside the range of the placebo results. The matched controls show that the second reading is not the whole story. The third reading cannot be tested with these labels.
+## 5. Limits
 
-## 5. What this does and does not show
-
-- It measures agreement with COA's choice of what to audit. It does not measure fraud.
-- Large contracts draw audits and news coverage. The size sort probably wins for that reason.
+- The study measures agreement with COA's choice of what to audit. It does not measure fraud.
 - It covers one office and 42 groups, most from three contractor families. A gap of a few groups is noise.
 - Unlabeled projects are not clean. Some may hold unreported problems, which pushes every comparison toward no difference.
 - The scores in the matched tests were chosen after the rule test, so those tests are exploratory.
@@ -109,7 +106,7 @@ A negative result here has three possible meanings. The flags may carry no infor
 
 ## 6. Related work
 
-Several public tools flag flood control projects, among them the FAIL Checker from the UP NCPAG GRIT Laboratory. Their flag lists are long and are not checked against projects that auditors named. International work on procurement red flags, including the IMF working paper behind the bid-stage index, builds indices from bidding records. A study of Mexican procurement reported gains from network features. This repo tests whether those ideas hold against a small set of named projects. It finds that they do not carry over to this one office.
+The UP NCPAG GRIT Laboratory's [FAIL Checker](https://zenodo.org/records/17515640) flags about 9 in 10 of nearly 10,000 DPWH flood control projects as potentially anomalous (record of 27 October 2025). A list that long is hard to check. The bid-stage index follows the seven red flags in an [IMF working paper on corruption vulnerabilities in procurement](https://www.elibrary.imf.org/view/journals/001/2022/094/article-A001-en.xml) (Abdou, Basdevant, Dávid-Barrett and Fazekas, 2022). A [2026 study of Mexican procurement](https://doi.org/10.1038/s41598-026-48873-w) (Medina-Hernández, Kertész and Fazekas) trained positive-unlabeled models on sanctioned suppliers. It found network features the most important. Here, bid-stage and network inputs did not improve the models, against a small set of named projects in one office.
 
 ## 7. Reproduce
 
@@ -126,6 +123,6 @@ Raw data and private files are not in the repo. Get the DPWH parquet and the Phi
 | Rosenbaum bounds | `python -m flood.run_bounds DPWH PHILGEPS` | `results/bounds.md` | 100,000 draws at Gamma 1 |
 | This paper | `python -m flood.make_paper` | `docs/paper.md` | 1 |
 
-A re-run of all of these on 3 December 2026 reproduced the committed result files exactly. Each part has a plain explanation in `docs/explain/`.
+A re-run of all of these on 3 December 2026 reproduced the committed result files exactly. Each part has [a plain explanation](../../docs/explain/).
 
 The contractor key built at `data/contractor_key.csv` is hashed and kept out of the repo. Hashing hides names. It does not make a contractor anonymous. PhilGEPS contractor IDs are short numbers, so anyone can hash every possible ID and match the key, with no data file needed. Publishing it would let a reader recover which real contractor each code stands for.

@@ -22,7 +22,7 @@ The original answer key was built by hand from 37 groups. A pipeline can be chec
 - 54 rows kept from 14 articles, merged into 42 groups.
 - 39 groups overlap a hand-labeled group. These are in `data/extracted_labels.csv`.
 - 3 groups are left for a person to check, in `data/extracted_review.csv`. They are not labels yet. One has no candidate contract.
-- The pipeline recovered 35 of 37 original hand groups and 5 of 5 holdout groups.
+- The pipeline recovered 35 of 37 original hand groups and 5 of 5 holdout groups, so 40 of 42 hand groups. The count of 39 pipeline groups is lower because nine pipeline groups each overlap two hand groups. Three pipeline groups match no hand group.
 - The top ranked candidate was the hand-chosen contract for 26 of the 35 recovered original groups. The correct contract sat in the top three for all 35.
 
 ## How to defend it

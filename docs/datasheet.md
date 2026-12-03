@@ -26,7 +26,7 @@ Datasheet for the 42 hand-built groups of flood control projects that COA fraud 
 
 - Contractor names map to family codes through a private pattern file.
 - Raw article text stays out of git. `data/label_sources.csv` stores URL, date, outlet and content hash for 14 articles.
-- A frozen extraction pipeline reproduced 39 of the 42 groups and found 3 new groups for human review (`data/extracted_review.csv`). Those 3 are not labels.
+- A frozen extraction pipeline recovered 40 of the 42 groups. Of its 42 groups, 39 overlap a hand group (nine overlap two) and 3 are new and wait for human review (`data/extracted_review.csv`). Those 3 are not labels.
 - Of the 39 confirmed groups, 33 are tier 1 and 6 are tier 2. Tier 1 means people inspected the site and found it missing or wrong. Tier 2 means a COA finding names it.
 
 ## Uses
@@ -47,4 +47,4 @@ The repo is private. The hashed key built at `data/contractor_key.csv` is kept o
 
 ## Maintenance
 
-Frozen at the 3 December 2026 version. Later changes go in `results/change_log.md` with the reason. Report errors through the repo owner.
+Frozen at the 3 December 2026 version. Later changes go in [the change log](../results/change_log.md) with the reason. Report errors through the repo owner.

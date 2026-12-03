@@ -15,7 +15,7 @@ In the top 50, the best fitted model finds 5.0 groups. A sort by contract size f
 
 ## Why the size sort wins
 
-COA audits and news coverage favor large contracts, so a label built from them inherits that tilt. The size sort tracks the tilt. It is no fraud detector. Matched controls remove size by design, and the simple flags then show some separation.
+Audits and news coverage probably favor large contracts, so a label built from them inherits that tilt. The size sort likely tracks the tilt. It is no fraud detector. Matched controls remove size by design, and the simple flags then show some separation.
 
 ## Limits
 
@@ -27,22 +27,15 @@ COA audits and news coverage favor large contracts, so a label built from them i
 
 ## How the study works
 
-1. **Pool.** 860 flood control projects of the Bulacan 1st District Engineering Office in the COA audit window, July 2022 to May 2025.
-2. **Answer key.** 42 groups of candidate contracts named in news coverage of COA audit reports. The first 37 were built before any rule was scored. Five more came later. A group counts as found if its best ranked candidate is in the top k.
-3. **Methods.** Two rules, four baselines and three fitted models. Each ranks every project in the pool.
-4. **Split.** Contractor family. A model never ranks projects of a family it trained on.
-5. **Primary test.** Fixed in git before any model ran: the paired difference between the best fitted model and the size sort at the top 50. Everything else is exploratory.
-6. **Checks.** A negative control with 200 placebo label sets, a leakage check, and matched controls with sensitivity bounds.
+The pool is the 860 flood control projects of the Bulacan 1st District Engineering Office in the COA audit window, July 2022 to May 2025. The answer key is 42 groups of candidate contracts named in news coverage of COA audit reports. The first 37 groups were built before any rule was scored, and five came later. A group counts as found if its best ranked candidate is in the top k.
+
+Two rules, four baselines and three fitted models each rank every project. A model never ranks projects of a contractor family it trained on. The primary test was fixed in git before any model ran. It is the paired difference between the best fitted model and the size sort at the top 50. Everything else is exploratory. A negative control with 200 placebo label sets, a leakage check and matched controls with sensitivity bounds test the result.
 
 ![Groups found in the top 50 by contractor family held out of training. Most groups found sit in Contractor A and Contractor C.](assets/by_family.png)
 
 ## Read more
 
-- Full write-up: [docs/paper.md](docs/paper.md). Interactive explorer: https://roivroberto.github.io/flood-red-flags/
-- Plain explanation of each part: [docs/explain/](docs/explain/). Method definitions: [docs/methods.md](docs/methods.md).
-- Answer key datasheet: [docs/datasheet.md](docs/datasheet.md). Model cards: [docs/model-cards/](docs/model-cards/).
-- Plans written before the analysis: [docs/rule-test-plan.md](docs/rule-test-plan.md) for the rule test and [docs/plan.md](docs/plan.md) for the rest.
-- Every change made after seeing results: [results/change_log.md](results/change_log.md).
+Start with [the full paper](docs/paper.md), or try [the interactive explorer](https://roivroberto.github.io/flood-red-flags/). The [plain explanations](docs/explain/) cover each part of the analysis, and [the methods page](docs/methods.md) defines every rule and baseline. The [answer key datasheet](docs/datasheet.md) and the [model card](docs/model-card.md) describe the data and the models. The plans written before the analysis are [the rule test plan](docs/rule-test-plan.md) and [the study plan](docs/plan.md). [The change log](results/change_log.md) lists every change made after seeing results.
 
 ## Run it
 
@@ -58,7 +51,7 @@ python -m flood.make_figures                         # assets/main.png and the o
 python -m flood.make_paper                           # docs/paper.md
 ```
 
-The other analyses have one command each, listed in the last table of [docs/paper.md](docs/paper.md). Bid-stage flags and bounds also need the PhilGEPS extract in `data/raw/`. A full rerun on 3 December 2026 reproduced every committed result file exactly.
+The other analyses have one command each, listed in the last table of [the paper](docs/paper.md). Bid-stage flags and bounds also need the PhilGEPS extract in `data/raw/`. A full rerun on 3 December 2026 reproduced every committed result file exactly.
 
 Contractors appear as codes. Contractor A holds the most named projects. The file that maps codes to names is not published. Without it, the commands use a local hashed key at `data/contractor_key.csv`, which is not in the repo. Build it with `python -m flood.contractor_key data/raw/dpwh.parquet`. It reproduces the family tables on the 860-project pool.
 
@@ -76,7 +69,7 @@ flood/      code: loader, pool, rules, baselines, models, analyses, figures
 tests/      unit tests
 results/    generated tables and the change log (see results/README.md)
 data/       answer key, its sources, and build output
-docs/       paper, plan, method definitions, datasheet, model cards, explainers, explorer
+docs/       paper, plan, method definitions, datasheet, model card, explainers, explorer
 assets/     figures
 ```
 

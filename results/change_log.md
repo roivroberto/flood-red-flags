@@ -55,3 +55,12 @@ The wording of `docs/bid-stage-flags.md` was shortened for readability after it 
 - Replaced the old figures with `assets/main.png`, `assets/by_family.png` and `assets/placebo.png`. `python -m flood.make_figures` draws them from the committed result files, with no raw data.
 - Added to the paper that PU bagging finds 19.0 groups against 14.0 for the size sort at the top 100. The primary test was fixed at the top 50, so that gap is a lead.
 - Renamed the plan for the rule test to `docs/rule-test-plan.md`. Its text is unchanged.
+
+## 3 Dec 2026, final edit of the docs
+
+- Merged the three model cards into one, `docs/model-card.md`. The cards repeated the same use, training and caveat text. Per-model facts now sit in two tables.
+- Merged three overlapping sections of the paper (why the size sort wins, how to read the null, limits) into two.
+- Rewrote the README's method section to avoid repeating the paper. Links in prose are now descriptive text, not file paths.
+- Cited the IMF working paper, the Mexican procurement study and the FAIL Checker record in the related work. Each was checked against its source.
+- Explained why 39 pipeline groups cover 40 hand groups in the datasheet and the label pipeline page.
+- Shortened the release explainer and brought it in line with the new explorer.
