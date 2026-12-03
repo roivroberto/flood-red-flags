@@ -1,4 +1,4 @@
-# flood-red-flags
+# Flood control red flags, tested against Philippine audit findings
 
 **Do simple red flags catch the flood control projects that Philippine auditors found to be ghost or relocated?**
 
