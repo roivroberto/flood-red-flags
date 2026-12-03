@@ -43,8 +43,24 @@ def squash(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip().lower()
 
 
+# Cached quotes name contractors by code, so a quote is checked piece by piece around the codes.
+CODE = re.compile(r"contractor [a-h]\b|another contractor")
+
+
 def quote_in_source(quote: str, source_text: str) -> bool:
-    return bool(quote) and squash(quote) in squash(source_text)
+    q, s = squash(quote), squash(source_text)
+    if not q:
+        return False
+    pos = 0
+    for piece in CODE.split(q):
+        piece = piece.strip(" ,.-&()")
+        if len(piece) < 4:
+            continue
+        i = s.find(piece, pos)
+        if i < 0:
+            return False
+        pos = i + len(piece)
+    return True
 
 
 def validate(rows: list[Row], source_text: str) -> tuple[list[Row], list[Row]]:
