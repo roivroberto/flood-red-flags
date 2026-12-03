@@ -25,7 +25,7 @@ Datasheet for the 42 hand-built groups of flood control projects that COA fraud 
 ## Preprocessing and labeling
 
 - Contractor names map to family codes through a private pattern file.
-- The extraction pipeline has two steps. A language model reads each article and returns rows, each with a supporting quote that must appear in the source. A rule-based matcher then links rows to DPWH contract IDs by place words and amount.
+- The extraction pipeline has two steps. A language model reads each article and returns rows, each with a supporting quote that must appear in the source. The model is named in `flood/extract/schema.py`. The 14 outputs were produced by interactive prompting and are cached in `data/extractions/`, so the pipeline replays them without calling a model. A rule-based matcher then links rows to DPWH contract IDs by place words and amount.
 - Raw article text stays out of git. `data/label_sources.csv` stores URL, date, outlet and content hash for 14 articles.
 - A frozen extraction pipeline recovered 40 of the 42 groups. Of its 42 groups, 39 overlap a hand group (nine overlap two) and 3 are new and wait for human review (`data/extracted_review.csv`). Those 3 are not labels.
 - Of the 39 confirmed groups, 33 are tier 1 and 6 are tier 2. Tier 1 means people inspected the site and found it missing or wrong. Tier 2 means a COA finding names it.

@@ -8,11 +8,11 @@ The benchmark plan was committed to git before any benchmark code. Check the ord
 
 | Step | Commit | What it fixed |
 |---|---|---|
-| Plan | `e855c6c` | Question, pool, primary endpoint, split and baselines |
-| Revision after review | `06ecabd` | Status and progress excluded as predictors, pool kept to the 860 audited projects, PU limits stated |
-| First benchmark code | `fd4491e` | Benchmark, matched controls and tests |
-| Bid-stage flag definitions | `e02cdf7` | Six flags, fixed before any flag was scored |
-| Bid-stage scoring | `8629d51` | First scoring of those flags |
+| Plan | `c4c2af1` | Question, pool, primary endpoint, split and baselines |
+| Revision after review | `0918bbe` | Status and progress excluded as predictors, pool kept to the 860 audited projects, PU limits stated |
+| First benchmark code | `ff2dbbd` | Benchmark, matched controls and tests |
+| Bid-stage flag definitions | `4a2e2b1` | Six flags, fixed before any flag was scored |
+| Bid-stage scoring | `8b3c5bc` | First scoring of those flags |
 
 What the plan fixed:
 
