@@ -1,20 +1,20 @@
 method,group_id,family,found_k50,found_k100
 random,1,Contractor A,0.13333333333333333,0.22666666666666666
 random,2,Contractor A,0.07333333333333333,0.11666666666666667
-random,3,Contractor F,0.06,0.10333333333333333
-random,4,Contractor F,0.08,0.13333333333333333
-random,5,Contractor B,0.04,0.10666666666666667
-random,6,Contractor B,0.10666666666666667,0.23333333333333334
-random,7,Contractor C,0.1,0.21333333333333335
-random,8,Contractor C,0.043333333333333335,0.1
-random,9,Contractor C,0.11333333333333333,0.16333333333333333
-random,10,Contractor B,0.06,0.11666666666666667
-random,11,Contractor B,0.04,0.10666666666666667
-random,12,Contractor E,0.056666666666666664,0.10666666666666667
-random,13,Contractor D,0.05333333333333334,0.12666666666666668
-random,14,Contractor B,0.13333333333333333,0.23666666666666666
-random,15,Contractor E,0.11666666666666667,0.22
-random,16,Contractor G,0.06333333333333334,0.12666666666666668
+random,3,Contractor F,0.07,0.12333333333333334
+random,4,Contractor F,0.043333333333333335,0.12
+random,5,Contractor B,0.06,0.1
+random,6,Contractor B,0.11,0.22
+random,7,Contractor C,0.10666666666666667,0.23333333333333334
+random,8,Contractor C,0.05333333333333334,0.09333333333333334
+random,9,Contractor C,0.04666666666666667,0.11333333333333333
+random,10,Contractor B,0.05,0.10666666666666667
+random,11,Contractor B,0.06666666666666667,0.13
+random,12,Contractor E,0.08,0.11666666666666667
+random,13,Contractor D,0.04666666666666667,0.1
+random,14,Contractor B,0.11,0.22666666666666666
+random,15,Contractor E,0.16666666666666666,0.24
+random,16,Contractor G,0.04,0.09666666666666666
 random,17,Contractor A,0.06333333333333334,0.10333333333333333
 random,18,Contractor A,0.07333333333333333,0.13333333333333333
 random,19,Contractor A,0.04666666666666667,0.10666666666666667
@@ -23,24 +23,24 @@ random,21,Contractor A,0.03666666666666667,0.08666666666666667
 random,22,Contractor A,0.03666666666666667,0.10333333333333333
 random,23,Contractor A,0.056666666666666664,0.11
 random,24,Contractor A,0.06,0.14
-random,25,Contractor D,0.056666666666666664,0.12
-random,26,Contractor B,0.03666666666666667,0.08
-random,27,Contractor B,0.07333333333333333,0.11666666666666667
+random,25,Contractor D,0.056666666666666664,0.09666666666666666
+random,26,Contractor B,0.08333333333333333,0.14333333333333334
+random,27,Contractor B,0.06,0.13
 random,28,Contractor A,0.07333333333333333,0.09666666666666666
 random,29,Contractor A,0.056666666666666664,0.11666666666666667
 random,30,Contractor A,0.08,0.13333333333333333
-random,31,Contractor C,0.12333333333333334,0.22333333333333333
-random,32,Contractor C,0.17333333333333334,0.35
-random,33,Contractor B,0.06333333333333334,0.12
-random,34,Contractor H,0.06,0.11
+random,31,Contractor C,0.1,0.2
+random,32,Contractor C,0.17,0.33666666666666667
+random,33,Contractor B,0.06333333333333334,0.13
+random,34,Contractor H,0.07,0.13
 random,36,Contractor A,0.06666666666666667,0.10666666666666667
 random,37,Contractor A,0.07666666666666666,0.13333333333333333
 random,38,Contractor A,0.04,0.11666666666666667
-random,H1,Contractor B,0.06,0.10666666666666667
-random,H2,Contractor C,0.03666666666666667,0.12666666666666668
-random,H3,Contractor B,0.05,0.10666666666666667
-random,H4,Contractor B,0.07666666666666666,0.14666666666666667
-random,H5,CONTRACTOR I,0.03666666666666667,0.07333333333333333
+random,H1,Contractor B,0.05,0.11333333333333333
+random,H2,Contractor C,0.06333333333333334,0.12
+random,H3,Contractor B,0.043333333333333335,0.10666666666666667
+random,H4,Contractor B,0.07333333333333333,0.12333333333333334
+random,H5,CONTRACTOR I,0.05333333333333334,0.10666666666666667
 budget sort,1,Contractor A,0.0,0.0
 budget sort,2,Contractor A,0.0,0.0
 budget sort,3,Contractor F,0.0,0.0
@@ -131,9 +131,9 @@ biggest contractor,3,Contractor F,0.0,0.0
 biggest contractor,4,Contractor F,0.0,0.0
 biggest contractor,5,Contractor B,0.0,0.0
 biggest contractor,6,Contractor B,0.0,0.0
-biggest contractor,7,Contractor C,0.67,0.97
-biggest contractor,8,Contractor C,0.44,0.86
-biggest contractor,9,Contractor C,0.39666666666666667,0.8
+biggest contractor,7,Contractor C,0.66,0.96
+biggest contractor,8,Contractor C,0.4266666666666667,0.8033333333333333
+biggest contractor,9,Contractor C,0.41333333333333333,0.8033333333333333
 biggest contractor,10,Contractor B,0.0,0.0
 biggest contractor,11,Contractor B,0.0,0.0
 biggest contractor,12,Contractor E,0.0,0.0
@@ -155,15 +155,15 @@ biggest contractor,27,Contractor B,0.0,0.0
 biggest contractor,28,Contractor A,0.0,0.0
 biggest contractor,29,Contractor A,0.0,0.0
 biggest contractor,30,Contractor A,0.0,0.0
-biggest contractor,31,Contractor C,0.66,0.9566666666666667
-biggest contractor,32,Contractor C,0.79,0.99
+biggest contractor,31,Contractor C,0.68,0.9833333333333333
+biggest contractor,32,Contractor C,0.84,0.9966666666666667
 biggest contractor,33,Contractor B,0.0,0.0
 biggest contractor,34,Contractor H,0.0,0.0
 biggest contractor,36,Contractor A,0.0,0.0
 biggest contractor,37,Contractor A,0.0,0.0
 biggest contractor,38,Contractor A,0.0,0.0
 biggest contractor,H1,Contractor B,0.0,0.0
-biggest contractor,H2,Contractor C,0.3933333333333333,0.8033333333333333
+biggest contractor,H2,Contractor C,0.38,0.8066666666666666
 biggest contractor,H3,Contractor B,0.0,0.0
 biggest contractor,H4,Contractor B,0.0,0.0
 biggest contractor,H5,CONTRACTOR I,0.0,0.0
@@ -172,16 +172,16 @@ rule 1 (award fields),2,Contractor A,0.0,0.14333333333333334
 rule 1 (award fields),3,Contractor F,0.0,0.0
 rule 1 (award fields),4,Contractor F,0.0,0.0
 rule 1 (award fields),5,Contractor B,0.0,0.0
-rule 1 (award fields),6,Contractor B,0.0,0.18333333333333332
-rule 1 (award fields),7,Contractor C,0.9133333333333333,1.0
-rule 1 (award fields),8,Contractor C,0.69,1.0
-rule 1 (award fields),9,Contractor C,0.67,1.0
+rule 1 (award fields),6,Contractor B,0.0,0.16666666666666666
+rule 1 (award fields),7,Contractor C,0.9066666666666666,1.0
+rule 1 (award fields),8,Contractor C,0.72,1.0
+rule 1 (award fields),9,Contractor C,0.69,1.0
 rule 1 (award fields),10,Contractor B,0.0,0.0
-rule 1 (award fields),11,Contractor B,0.0,0.14
-rule 1 (award fields),12,Contractor E,0.0,0.16
-rule 1 (award fields),13,Contractor D,0.0,0.11666666666666667
-rule 1 (award fields),14,Contractor B,0.0,0.2733333333333333
-rule 1 (award fields),15,Contractor E,0.0,0.2866666666666667
+rule 1 (award fields),11,Contractor B,0.0,0.09333333333333334
+rule 1 (award fields),12,Contractor E,0.0,0.14666666666666667
+rule 1 (award fields),13,Contractor D,0.0,0.11333333333333333
+rule 1 (award fields),14,Contractor B,0.0,0.27
+rule 1 (award fields),15,Contractor E,0.0,0.2833333333333333
 rule 1 (award fields),16,Contractor G,0.0,0.0
 rule 1 (award fields),17,Contractor A,0.0,0.12333333333333334
 rule 1 (award fields),18,Contractor A,0.0,0.14
@@ -191,23 +191,23 @@ rule 1 (award fields),21,Contractor A,0.0,0.0
 rule 1 (award fields),22,Contractor A,0.0,0.18666666666666668
 rule 1 (award fields),23,Contractor A,0.0,0.19
 rule 1 (award fields),24,Contractor A,0.0,0.16
-rule 1 (award fields),25,Contractor D,0.0,0.12666666666666668
+rule 1 (award fields),25,Contractor D,0.0,0.15666666666666668
 rule 1 (award fields),26,Contractor B,0.0,0.0
 rule 1 (award fields),27,Contractor B,0.0,0.0
 rule 1 (award fields),28,Contractor A,0.0,0.15666666666666668
 rule 1 (award fields),29,Contractor A,0.0,0.0
 rule 1 (award fields),30,Contractor A,0.0,0.0
-rule 1 (award fields),31,Contractor C,0.9066666666666666,1.0
-rule 1 (award fields),32,Contractor C,0.9666666666666667,1.0
+rule 1 (award fields),31,Contractor C,0.8666666666666667,1.0
+rule 1 (award fields),32,Contractor C,0.9733333333333334,1.0
 rule 1 (award fields),33,Contractor B,0.0,0.16
 rule 1 (award fields),34,Contractor H,0.0,0.0
 rule 1 (award fields),36,Contractor A,0.0,0.13
 rule 1 (award fields),37,Contractor A,0.0,0.0
 rule 1 (award fields),38,Contractor A,0.0,0.0
-rule 1 (award fields),H1,Contractor B,0.0,0.15333333333333332
-rule 1 (award fields),H2,Contractor C,0.6866666666666666,1.0
-rule 1 (award fields),H3,Contractor B,0.0,0.12666666666666668
-rule 1 (award fields),H4,Contractor B,0.0,0.17333333333333334
+rule 1 (award fields),H1,Contractor B,0.0,0.13666666666666666
+rule 1 (award fields),H2,Contractor C,0.67,1.0
+rule 1 (award fields),H3,Contractor B,0.0,0.15666666666666668
+rule 1 (award fields),H4,Contractor B,0.0,0.13333333333333333
 rule 1 (award fields),H5,CONTRACTOR I,0.0,0.0
 rule 2 (within budget band),1,Contractor A,0.0,0.0
 rule 2 (within budget band),2,Contractor A,0.0,0.0
@@ -215,7 +215,7 @@ rule 2 (within budget band),3,Contractor F,0.0,0.0
 rule 2 (within budget band),4,Contractor F,0.0,0.0
 rule 2 (within budget band),5,Contractor B,0.0,0.0
 rule 2 (within budget band),6,Contractor B,0.0,0.0
-rule 2 (within budget band),7,Contractor C,0.76,1.0
+rule 2 (within budget band),7,Contractor C,0.7966666666666666,1.0
 rule 2 (within budget band),8,Contractor C,1.0,1.0
 rule 2 (within budget band),9,Contractor C,1.0,1.0
 rule 2 (within budget band),10,Contractor B,0.0,0.0
@@ -247,7 +247,7 @@ rule 2 (within budget band),36,Contractor A,0.0,0.0
 rule 2 (within budget band),37,Contractor A,0.0,0.0
 rule 2 (within budget band),38,Contractor A,0.0,0.0
 rule 2 (within budget band),H1,Contractor B,0.0,0.0
-rule 2 (within budget band),H2,Contractor C,0.5166666666666667,1.0
+rule 2 (within budget band),H2,Contractor C,0.5366666666666666,1.0
 rule 2 (within budget band),H3,Contractor B,0.0,0.0
 rule 2 (within budget band),H4,Contractor B,0.0,0.0
 rule 2 (within budget band),H5,CONTRACTOR I,0.0,0.0
@@ -377,6 +377,48 @@ logistic (budget fields only),H2,Contractor C,0.0,1.0
 logistic (budget fields only),H3,Contractor B,1.0,1.0
 logistic (budget fields only),H4,Contractor B,0.0,0.0
 logistic (budget fields only),H5,CONTRACTOR I,0.0,0.0
+"logistic (log budget only, setup check)",1,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",2,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",3,Contractor F,0.0,0.0
+"logistic (log budget only, setup check)",4,Contractor F,0.0,0.0
+"logistic (log budget only, setup check)",5,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",6,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",7,Contractor C,0.0,0.0
+"logistic (log budget only, setup check)",8,Contractor C,1.0,1.0
+"logistic (log budget only, setup check)",9,Contractor C,1.0,1.0
+"logistic (log budget only, setup check)",10,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",11,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",12,Contractor E,0.0,1.0
+"logistic (log budget only, setup check)",13,Contractor D,0.0,0.0
+"logistic (log budget only, setup check)",14,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",15,Contractor E,0.0,1.0
+"logistic (log budget only, setup check)",16,Contractor G,0.0,1.0
+"logistic (log budget only, setup check)",17,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",18,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",19,Contractor A,1.0,1.0
+"logistic (log budget only, setup check)",20,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",21,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",22,Contractor A,0.0,1.0
+"logistic (log budget only, setup check)",23,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",24,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",25,Contractor D,0.0,0.0
+"logistic (log budget only, setup check)",26,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",27,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",28,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",29,Contractor A,1.0,1.0
+"logistic (log budget only, setup check)",30,Contractor A,1.0,1.0
+"logistic (log budget only, setup check)",31,Contractor C,1.0,1.0
+"logistic (log budget only, setup check)",32,Contractor C,1.0,1.0
+"logistic (log budget only, setup check)",33,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",34,Contractor H,0.0,1.0
+"logistic (log budget only, setup check)",36,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",37,Contractor A,1.0,1.0
+"logistic (log budget only, setup check)",38,Contractor A,0.0,0.0
+"logistic (log budget only, setup check)",H1,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",H2,Contractor C,0.0,0.0
+"logistic (log budget only, setup check)",H3,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",H4,Contractor B,0.0,0.0
+"logistic (log budget only, setup check)",H5,CONTRACTOR I,0.0,1.0
 PU bagging (logistic),1,Contractor A,0.0,1.0
 PU bagging (logistic),2,Contractor A,0.0,0.0
 PU bagging (logistic),3,Contractor F,0.0,0.0

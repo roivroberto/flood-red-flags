@@ -44,7 +44,8 @@ def main(path: str) -> None:
         "",
         "Each labeled contract is matched to up to 5 unlabeled pool projects of the same infra year with a budget within 10% (3% in the last table). "
         "The test asks whether the labeled project scores higher than its matches. One-sided permutation test inside matched sets, 20,000 draws. "
-        "Exploratory: the author chose these scores after seeing version 1 results.",
+        "Exploratory: the author chose these scores after seeing version 1 results. "
+        "The 10% tolerance was run first. Its budget check row showed labeled projects at slightly higher budgets, so the 3% tolerance was added and is the one the paper uses. Both are reported.",
         "",
     ]
     for name, (g, tol) in variants.items():

@@ -111,7 +111,11 @@ def main(path: str) -> None:
     lf = label_free(pool)
     fitted = model_fns(F, FEATURES)
     fitted |= {k: v for k, v in model_fns(F, BUDGET_ONLY, " (budget fields only)").items() if k.startswith("logistic")}
+    fitted |= {k: v for k, v in model_fns(F, ["log_budget"], " (log budget only, setup check)").items() if k.startswith("logistic")}
     res = B.run(lf, fitted, T=300, seed=1)
+
+    check = "logistic (log budget only, setup check)"
+    assert np.allclose(at(res, check, K_MAIN), at(res, "budget sort", K_MAIN)), "setup check failed: a monotone fit must match budget sort"
 
     # PU bagging over the better of the two learners (by point estimate at k=50; exploratory)
     better = "logistic" if at(res, "logistic", K_MAIN).mean() >= at(res, "boosted trees", K_MAIN).mean() else "boosted trees"
@@ -191,8 +195,12 @@ def write(pool, B, res, leak, best, d, p, boot, mde, ctrl, pu_name, G, lf):
     for n in names:
         row = " | ".join(f"{at(res, n, k).mean():.3f}" for k in (43, 50, 100))
         out.append(f"| {n} | {row} | {res[n]['ap']:.3f} |")
-    prev = G / len(pool)
-    out += ["", f"Average precision of a random order is about {prev:.3f} (groups over pool size, before the fold pools shrink).", ""]
+    out += [
+        "",
+        "Average precision is computed inside each fold pool and averaged by group, so the random row is its reference.",
+        "The setup-check row ranks by a logistic fit on log budget alone. It must equal budget sort, because the fit is monotone in budget. It does, which supports the split and the tie handling.",
+        "",
+    ]
     out += ["## Recall at k=50 by fold (exploratory)", "", "| method | " + " | ".join(B.folds) + " |", "|---|" + "---|" * len(B.folds)]
     gf = np.array([B.fold[g] for g in B.gids])
     for n in names:

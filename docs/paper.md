@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Philippine auditors named a set of flood control projects as ghost, missing or substandard. We ask whether red flags built from public contract data land on those projects. We test on 42 named project groups among 860 flood control projects of one district office. Sorting projects by contract size finds 19% of the groups in the top 50. A fitted model finds 12% and a random order finds 7%. Under a contractor-family split, the better fitted model does not beat the size sort (difference of minus 3 groups of 42, one-sided p = 0.93). Bid-stage flags from PhilGEPS and buyer-contractor network features add nothing. Named projects do differ from look-alikes of the same year and budget. They more often share a start date with others and have a dominant winner. Those differences do not rank them near the top. Flags are candidates for review. This work accuses no one.
+No difference found. Philippine auditors named a set of flood control projects as ghost, missing or substandard. We test whether red flags built from public contract data land on them. The pool is 860 flood control projects of one district office, with 42 named project groups. In the top 50, the better fitted model finds 5.0 groups and a sort by contract size finds 8.0. The paired difference is minus 3.0 groups, with a bootstrap interval of minus 9.0 to plus 3.0 and a one-sided p of 0.93. A random order finds 3.0. The data could detect a gap of about 8 groups, so a smaller gain stays possible. Bid-stage flags from PhilGEPS and buyer-contractor network features did not improve the models. Named projects do differ from look-alikes of the same year and budget, mainly through a dominant winner and shared start dates. Those leads are exploratory and do not rank named projects near the top. Flags are candidates for review. This work accuses no one.
 
 ## 1. Question
 
@@ -29,6 +29,8 @@ Baselines: random order, budget sort, repeated budget, biggest contractor, and t
 **Metrics.** Recall at k of 43 (5% of the pool), 50 and 100, with ties broken at random and averaged over 300 tie-breaks. Average precision is reported against the random level.
 
 **Primary endpoint, fixed in git before any model ran.** The endpoint is a paired difference in recall at k = 50. It compares the better fitted model with budget sort under the family split. The test flips the sign of each group's paired difference. It accounts for choosing the better of two models. A bootstrap resamples label groups and refits each model on every draw.
+
+**Chosen after the plan, before the full run.** The plan did not fix the fold layout, model settings, tie-break count or bootstrap size. They were set in code before the full benchmark ran, after a three-method smoke run with the same settings. `results/change_log.md` records this.
 
 **Everything else is exploratory.** That includes every other row of every table.
 
@@ -58,18 +60,20 @@ The better fitted model finds three groups fewer than budget sort. The data coul
 
 | method | k=43 (5%) | k=50 | k=100 | average precision |
 |---|---|---|---|---|
-| random | 0.060 | 0.070 | 0.136 | 0.024 |
+| random | 0.061 | 0.071 | 0.136 | 0.024 |
 | budget sort | 0.190 | 0.190 | 0.333 | 0.046 |
 | repeated budget | 0.010 | 0.010 | 0.022 | 0.022 |
-| biggest contractor | 0.072 | 0.080 | 0.128 | 0.046 |
-| rule 1 (award fields) | 0.104 | 0.115 | 0.230 | 0.046 |
-| rule 2 (within budget band) | 0.117 | 0.126 | 0.143 | 0.036 |
+| biggest contractor | 0.071 | 0.081 | 0.127 | 0.048 |
+| rule 1 (award fields) | 0.103 | 0.115 | 0.228 | 0.045 |
+| rule 2 (within budget band) | 0.118 | 0.127 | 0.143 | 0.036 |
 | logistic | 0.095 | 0.119 | 0.333 | 0.043 |
 | boosted trees | 0.095 | 0.095 | 0.095 | 0.030 |
 | logistic (budget fields only) | 0.095 | 0.095 | 0.143 | 0.036 |
+| logistic (log budget only, setup check) | 0.190 | 0.190 | 0.333 | 0.046 |
 | PU bagging (logistic) | 0.095 | 0.095 | 0.452 | 0.047 |
 
-Average precision of a random order is about 0.049 (groups over pool size, before the fold pools shrink).
+Average precision is computed inside each fold pool and averaged by group, so the random row is its reference.
+The setup-check row ranks by a logistic fit on log budget alone. It must equal budget sort, because the fit is monotone in budget. It does, which supports the split and the tie handling.
 
 ![Gain curve: share of label groups found in the top k](../../assets/stage2_gain.png)
 
@@ -97,7 +101,7 @@ Status and progress are cited in COA findings, so they are not predictors. This 
 
 ### 4.5 Bid-stage flags
 
-The PhilGEPS mirror has no bidder counts. Notices joined to 96.3% of the pool, and the share is the same for labeled and unlabeled projects. Two of the six flags never fire. The index does not beat budget sort. Adding bid-stage inputs to the models makes them worse. Only the dominant winner flag stands out, at 23% against 19% for budget sort, and that gap is not significant.
+The PhilGEPS mirror has no bidder counts. Notices joined to 96.3% of the pool, and the share is the same for labeled and unlabeled projects. Two of the six flags never fire. The index does not beat budget sort. Adding bid-stage inputs to the models makes them worse. Only the dominant winner flag stands out. It finds 9.8 groups of 42 in the top 50 against 8.0 for budget sort, and that gap is not significant (p = 0.28). It is close to a contractor identity flag: 59 of its 61 flagged pool projects belong to two contractor families.
 
 ### 4.6 Network features
 
@@ -114,7 +118,7 @@ A graph of offices and contractors from 248,220 projects adds six features, each
 | same start date count | +14.56 | 0.001 |
 | budget (check: matching should remove it) | +5.718e+04 | 0.316 |
 
-Named projects score higher than look-alikes of the same year and a budget within 3% on rule 1, contractor share and same-start-date count. The budget check row shows no imbalance. Rosenbaum bounds ask how much hidden selection a result can absorb.
+Named projects score higher than look-alikes of the same year and a budget within 3% on rule 1, contractor share and same-start-date count. The budget check row shows no imbalance. A first run used a 10% budget tolerance. Its budget check row showed labeled projects at slightly higher budgets, so the tolerance was tightened to 3% after seeing results. Both runs are in `results/stage2_matched.md`, and the conclusions agree. Rosenbaum bounds ask how much hidden selection a result can absorb.
 
 | score | p at Gamma = 1 | Gamma where p passes 0.05 |
 |---|---|---|
@@ -152,5 +156,19 @@ Several public tools flag flood control projects, among them the FAIL Checker fr
 
 ## 7. Reproduce
 
-`python -m flood.make_paper` rebuilds `docs/paper.md` from the result files. Each stage has a module in `flood/` and a plain explanation in `docs/explain/`. Raw data and private files are not in the repo. The contractor key in `data/contractor_key.csv` is hashed. Hashing hides names. It does not make a contractor anonymous to someone holding the public DPWH file.
+Raw data and private files are not in the repo. Get the DPWH parquet and the PhilGEPS mirror extract first. Every number comes from a seeded command.
+
+| Result | Command | Output | Runs |
+|---|---|---|---|
+| Label pipeline check | `python -m flood.extract.eval_extractor` | `results/extractor_check.md` | 1 |
+| Primary endpoint, all methods | `python -m flood.stage2 DPWH` | `results/stage2.md` | 300 tie-breaks, 500 bootstrap draws, 200 placebo sets, 200,000 sign flips |
+| Matched controls | `python -m flood.stage2_matched DPWH` | `results/stage2_matched.md` | 20,000 permutations |
+| Bid-stage flags | `python -m flood.stage3 DPWH PHILGEPS` | `results/stage3.md` | 300 tie-breaks, 200 bootstrap draws |
+| Network features | `python -m flood.stage4 DPWH` | `results/stage4.md` | 300 tie-breaks, 200 bootstrap draws |
+| Rosenbaum bounds | `python -m flood.stage5 DPWH PHILGEPS` | `results/stage5.md` | 100,000 draws at Gamma 1 |
+| This paper | `python -m flood.make_paper` | `docs/paper.md` | 1 |
+
+A re-run of all of these on 3 December 2026 reproduced the committed result files exactly. Each stage has a plain explanation in `docs/explain/`.
+
+The contractor key in `data/contractor_key.csv` is hashed. Hashing hides names. It does not make a contractor anonymous. PhilGEPS contractor IDs are short numbers, so anyone can hash every possible ID and match the key, with no data file needed. Publishing the key lets a reader recover which real contractor each code stands for.
 

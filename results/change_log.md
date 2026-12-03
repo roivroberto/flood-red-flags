@@ -38,3 +38,12 @@ Fixed in code before the full benchmark ran: four family folds (A, B, C, all oth
 ## 3 Dec 2026, stage 3 wording
 
 The wording of `docs/bid-stage-flags.md` was shortened for readability after it was committed and before scoring. No definition or cut-off changed. Flags 1 and 2 never fire in this pool. They stay in the index as defined.
+
+## 3 Dec 2026, review before merge
+
+- Corrected a wrong reference line in `results/stage2.md`. It compared average precision to groups over pool size. Average precision is computed inside fold pools, so the random row is the reference.
+- Added a setup check to stage 2: a logistic fit on log budget alone must equal budget sort. It does, and the script now asserts it.
+- Disclosed that the matched-control tolerance moved from 10% to 3% after the first run showed a small budget imbalance. Both runs stay in `results/stage2_matched.md`.
+- Added the fact that 59 of 61 projects flagged as dominant winner belong to two contractor families.
+- Rewrote the datasheet and model cards to the Datasheets for Datasets and Model Cards structure. Added the hashed-key warning: contractor IDs are short, so the key can be reversed by brute force.
+- README now opens with the version 2 result. A re-run of every stage reproduced the committed results exactly before these edits.

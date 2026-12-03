@@ -16,7 +16,7 @@ Defined in `docs/bid-stage-flags.md` and committed before any scoring. They are 
 
 - Two flags never fire. Every notice used public bidding, and none was advertised under 19 days. The index is effectively four flags.
 - The index did not beat budget sort. At k=50 it found 11% of groups, against 19% for budget sort.
-- The dominant winner flag did best alone, at 23% against 19%. The difference is small, unadjusted and not significant (p = 0.28). It mostly picks out the biggest contractors.
+- The dominant winner flag did best alone, at 23% against 19%. The difference is small, unadjusted and not significant (p = 0.28). It is close to a contractor identity flag: 59 of its 61 flagged projects belong to two contractor families.
 - Models with the extra inputs did worse than without them. The bootstrap interval for the gap to budget sort lies below zero. More inputs with 42 groups let a model fit noise.
 - In matched controls, named projects more often have a dominant winner. Award price, late publication and award batches do not separate them.
 

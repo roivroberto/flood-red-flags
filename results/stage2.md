@@ -22,32 +22,35 @@ Smallest difference this data could detect (80% power, one-sided 5%, groups trea
 
 | method | k=43 (5%) | k=50 | k=100 | average precision |
 |---|---|---|---|---|
-| random | 0.060 | 0.070 | 0.136 | 0.024 |
+| random | 0.061 | 0.071 | 0.136 | 0.024 |
 | budget sort | 0.190 | 0.190 | 0.333 | 0.046 |
 | repeated budget | 0.010 | 0.010 | 0.022 | 0.022 |
-| biggest contractor | 0.072 | 0.080 | 0.128 | 0.046 |
-| rule 1 (award fields) | 0.104 | 0.115 | 0.230 | 0.046 |
-| rule 2 (within budget band) | 0.117 | 0.126 | 0.143 | 0.036 |
+| biggest contractor | 0.071 | 0.081 | 0.127 | 0.048 |
+| rule 1 (award fields) | 0.103 | 0.115 | 0.228 | 0.045 |
+| rule 2 (within budget band) | 0.118 | 0.127 | 0.143 | 0.036 |
 | logistic | 0.095 | 0.119 | 0.333 | 0.043 |
 | boosted trees | 0.095 | 0.095 | 0.095 | 0.030 |
 | logistic (budget fields only) | 0.095 | 0.095 | 0.143 | 0.036 |
+| logistic (log budget only, setup check) | 0.190 | 0.190 | 0.333 | 0.046 |
 | PU bagging (logistic) | 0.095 | 0.095 | 0.452 | 0.047 |
 
-Average precision of a random order is about 0.049 (groups over pool size, before the fold pools shrink).
+Average precision is computed inside each fold pool and averaged by group, so the random row is its reference.
+The setup-check row ranks by a logistic fit on log budget alone. It must equal budget sort, because the fit is monotone in budget. It does, which supports the split and the tie handling.
 
 ## Recall at k=50 by fold (exploratory)
 
 | method | Contractor A | Contractor B | Contractor C | rest |
 |---|---|---|---|---|
-| random | 0.064 (16) | 0.067 (11) | 0.098 (6) | 0.065 (9) |
+| random | 0.064 (16) | 0.070 (11) | 0.090 (6) | 0.070 (9) |
 | budget sort | 0.250 (16) | 0.000 (11) | 0.667 (6) | 0.000 (9) |
 | repeated budget | 0.027 (16) | 0.000 (11) | 0.000 (6) | 0.000 (9) |
-| biggest contractor | 0.000 (16) | 0.000 (11) | 0.558 (6) | 0.000 (9) |
-| rule 1 (award fields) | 0.000 (16) | 0.000 (11) | 0.806 (6) | 0.000 (9) |
-| rule 2 (within budget band) | 0.000 (16) | 0.000 (11) | 0.879 (6) | 0.000 (9) |
+| biggest contractor | 0.000 (16) | 0.000 (11) | 0.567 (6) | 0.000 (9) |
+| rule 1 (award fields) | 0.000 (16) | 0.000 (11) | 0.804 (6) | 0.000 (9) |
+| rule 2 (within budget band) | 0.000 (16) | 0.000 (11) | 0.889 (6) | 0.000 (9) |
 | logistic | 0.062 (16) | 0.273 (11) | 0.167 (6) | 0.000 (9) |
 | boosted trees | 0.250 (16) | 0.000 (11) | 0.000 (6) | 0.000 (9) |
 | logistic (budget fields only) | 0.000 (16) | 0.364 (11) | 0.000 (6) | 0.000 (9) |
+| logistic (log budget only, setup check) | 0.250 (16) | 0.000 (11) | 0.667 (6) | 0.000 (9) |
 | PU bagging (logistic) | 0.000 (16) | 0.273 (11) | 0.167 (6) | 0.000 (9) |
 
 ## Negative control

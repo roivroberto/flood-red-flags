@@ -2,24 +2,22 @@
 
 **Do simple red flags catch the flood control projects that Philippine auditors found to be ghost or relocated?**
 
-Not in this test. On 37 audited projects from one district office, the flags did no better than random picks. Sorting projects by contract size did better, which likely reflects how auditors chose what to examine. This repo measures that. It does not accuse anyone. Anything a rule flags is a candidate for review.
+No difference found for version 2. On 42 named project groups among 860 flood control projects of one district office, the better fitted model finds 5.0 groups in the top 50. A sort by contract size finds 8.0, and a random order finds 3.0. The paired difference is minus 3.0 groups, with a bootstrap interval of minus 9.0 to plus 3.0 (one-sided p = 0.93). This repo accuses no one. Anything a rule flags is a candidate for review.
 
-![Dot plot of audited projects found out of 37 for each method, at the top 50 and top 100 of 860 projects. Only the budget sort sits clearly outside the grey band of random results. The red-flag rule and the other baselines sit inside it.](assets/results.png)
+Limits, in short: one office, 42 groups, most from three contractor families. The labels record who was named, not who is guilty. The data could detect a gap of about 8 groups, so a smaller gain stays possible. No labeled groups exist outside Bulacan 1st DEO, so leave-one-office-out and train-early, test-later splits are infeasible.
 
-## Version 2
+Next steps: read [`docs/paper.md`](docs/paper.md), then open the [explorer](docs/explorer/index.html) in a browser. To rerun the numbers, see "Run it" below. A rerun on 3 December 2026 reproduced every committed result file exactly.
 
-Version 2 tests the same question with 42 named groups, fitted models and a fair split. The negative result holds. Under a contractor-family split, the better fitted model does not beat sorting by contract size (one-sided p = 0.93 at the top 50). Bid-stage flags from PhilGEPS and network features add nothing. Named projects do differ from look-alikes of the same year and budget, but not enough to rank them near the top.
-
-Stages that found little: no labeled groups exist outside Bulacan 1st DEO, so leave-one-office-out and train-early, test-later splits are infeasible. Two of six bid-stage flags never fire.
-
-- Paper: [`docs/paper.md`](docs/paper.md), built by `python -m flood.make_paper`
 - Plain explanation of each stage: [`docs/explain/`](docs/explain/)
 - Plan, fixed in git before the work: [`docs/plan-v2.md`](docs/plan-v2.md)
 - Answer key datasheet: [`docs/datasheet.md`](docs/datasheet.md). Model cards: [`docs/model-cards/`](docs/model-cards/)
-- Explorer: open [`docs/explorer/index.html`](docs/explorer/index.html) in a browser
-- Results: `results/stage2.md` to `results/stage5.md`
+- Results: `results/stage2.md` to `results/stage5.md`. Bid-stage flags and network features did not improve the models.
 
-The sections below describe version 1.
+## Version 1 result (37 groups)
+
+Not in this test. On 37 audited projects from one district office, the flags did no better than random picks. Sorting projects by contract size did better, which likely reflects how auditors chose what to examine. This repo measures that. It does not accuse anyone. Anything a rule flags is a candidate for review.
+
+![Dot plot of audited projects found out of 37 for each method, at the top 50 and top 100 of 860 projects. Only the budget sort sits clearly outside the grey band of random results. The red-flag rule and the other baselines sit inside it.](assets/results.png)
 
 ## Why test this
 
@@ -94,10 +92,14 @@ pip install -r requirements.txt
 # download the parquet from https://data.bettergov.ph/datasets/19 to data/raw/dpwh.parquet
 python -m flood.build data/raw/dpwh.parquet     # pool size and labels inside it
 python -m pytest
-python -m flood.evaluate data/raw/dpwh.parquet  # writes results/results.md
+python -m flood.evaluate data/raw/dpwh.parquet  # version 1: writes results/results.md
+python -m flood.stage2 data/raw/dpwh.parquet    # version 2: writes results/stage2.md (about 9 minutes)
+python -m flood.make_paper                      # rebuilds docs/paper.md
 ```
 
-Contractors appear as codes, with Contractor A holding the most audited projects. The file that maps codes to names is not published. Without it the commands still run, but contractor-family rows and rule 1's contractor indicator will not match the published tables. The other result files and figures each have one command, listed in [docs/methods.md](docs/methods.md).
+The other version 2 stages have one command each, listed in the table at the end of [docs/paper.md](docs/paper.md). Stages 3 and 5 also need the PhilGEPS extract in `data/raw/`.
+
+Contractors appear as codes, with Contractor A holding the most audited projects. The file that maps codes to names is not published. Without it the commands use the hashed key in `data/contractor_key.csv`, which reproduces the family tables on the 860-project pool. Version 1 tables may differ for families the key does not cover. The other result files and figures each have one command, listed in [docs/methods.md](docs/methods.md).
 
 ## Data, license and corrections
 

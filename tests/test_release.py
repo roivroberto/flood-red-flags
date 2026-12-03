@@ -22,8 +22,10 @@ def test_paper_numbers_match_results():
     s2 = (ROOT / "results" / "stage2.md").read_text()
     s3 = (ROOT / "results" / "stage3.md").read_text()
     checks = [
-        ("p = 0.93", "**0.932**", s2),
-        ("19%", "| budget sort | 0.190 |", s2),
+        ("p of 0.93", "**0.932**", s2),
+        ("finds 8.0", "| budget sort | 0.190 |", s2),
+        ("minus 9.0 to plus 3.0", "-0.214 to +0.071", s2),
+        ("9.8 groups", "| f_dominant_winner | 0.201 | 0.234", s3),
         ("96.3%", "96.3%", s3),
         ("8 groups", "8.3 groups of 42", s2),
     ]
