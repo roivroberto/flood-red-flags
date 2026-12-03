@@ -1,7 +1,10 @@
 name: pages
 # Publishes only docs/explorer/index.html: a static page with aggregate curves and no contractor names.
-# Turn on first: Settings, Pages, Source "GitHub Actions". Then run this workflow once by hand.
+# Pages Source is set to "GitHub Actions". The site redeploys when the explorer page changes.
 on:
+  push:
+    branches: [main]
+    paths: [docs/explorer/**, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read

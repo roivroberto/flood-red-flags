@@ -38,7 +38,7 @@ COA audits and news coverage favor large contracts, so a label built from them i
 
 ## Read more
 
-- Full write-up: [docs/paper.md](docs/paper.md). Interactive view: [docs/explorer/index.html](docs/explorer/index.html), to open in a browser.
+- Full write-up: [docs/paper.md](docs/paper.md). Interactive explorer: https://roivroberto.github.io/flood-red-flags/
 - Plain explanation of each part: [docs/explain/](docs/explain/). Method definitions: [docs/methods.md](docs/methods.md).
 - Answer key datasheet: [docs/datasheet.md](docs/datasheet.md). Model cards: [docs/model-cards/](docs/model-cards/).
 - Plans written before the analysis: [docs/rule-test-plan.md](docs/rule-test-plan.md) for the rule test and [docs/plan.md](docs/plan.md) for the rest.
