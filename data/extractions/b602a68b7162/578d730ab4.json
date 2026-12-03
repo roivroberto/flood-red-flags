@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "578d730ab4",
+   "project_title": "Flood mitigation structures, Barangay San Nicolas",
+   "quote": "The first project is for the construction of flood mitigation structures at Barangay San Nicolas, Hagonoy, Bulacan worth P77,199,997.92.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Nicolas",
+   "municipality": "Hagonoy",
+   "province": "Bulacan",
+   "amount_php": 77199997.92,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "578d730ab4",
+   "project_title": "Riverbank Protection Structure, Barangay Iba",
+   "quote": "The second project is for the Construction of Riverbank Protection Structure at Barangay Iba, Hagonoy, Bulacan. The contract cost was indicated at P74,199,192.34.",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Iba",
+   "municipality": "Hagonoy",
+   "province": "Bulacan",
+   "amount_php": 74199192.34,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "578d730ab4",
+   "project_title": "Flood control structure along Guiguinto River, Malis Section",
+   "quote": "the third project was for the construction of a flood control structure along Guiguinto River, Malis Section, Guiguinto, Bulacan. It carried a price tag of P96,499,968.29.",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Malis",
+   "municipality": "Guiguinto",
+   "province": "Bulacan",
+   "amount_php": 96499968.29,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "578d730ab4",
+   "project_title": "Flood control structure, Barangay Virgen Delos Flores, Sta. Barbara and Tiaong",
+   "quote": "The cost of the contract is P49,498,039.75, awarded to the Contractor A and Contractor B joint venture.",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Virgen Delos Flores",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 49498039.75,
+   "contractor": "Contractor A and Contractor B joint venture",
+   "notes": []
+  }
+ ]
+}

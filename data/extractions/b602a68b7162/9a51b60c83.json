@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "9a51b60c83",
+   "project_title": "Reinforced concrete flood control structure, Barangay Santa Monica (Purok 6 to 7)",
+   "quote": "Contractor B: Construction of a reinforced concrete flood control structure at Barangay Santa Monica (Purok 6 to Purok 7), Hagonoy, Bulacan (P67.55 million). COA said no structure was found at the approved site despite the project being reported fully completed and paid, with signs of unauthorized relocation and missing key documents.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Santa Monica",
+   "municipality": "Hagonoy",
+   "province": "Bulacan",
+   "amount_php": 67550000,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "9a51b60c83",
+   "project_title": "Riverbank protection structure, Barangay Malibong Bata",
+   "quote": "Contractor B: Construction of a riverbank protection structure at Barangay Malibong Bata, Pandi, Bulacan (P39.60 million).",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Malibong Bata",
+   "municipality": "Pandi",
+   "province": "Bulacan",
+   "amount_php": 39600000,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "9a51b60c83",
+   "project_title": "Riverbank protection structure (Phase IV), Barangay San Roque",
+   "quote": "Contractor A: Construction of a riverbank protection structure (Phase IV) at Barangay San Roque, Baliwag, Bulacan (P72.37 million).",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Roque",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 72370000,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "9a51b60c83",
+   "project_title": "Flood control structure along Angat River, Lumang Bayan Section",
+   "quote": "Contractor A: Construction of a flood control structure along Angat River, Lumang Bayan Section, Plaridel, Bulacan (P96.50 million).",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Lumang Bayan",
+   "municipality": "Plaridel",
+   "province": "Bulacan",
+   "amount_php": 96500000,
+   "contractor": "Contractor A",
+   "notes": []
+  }
+ ]
+}

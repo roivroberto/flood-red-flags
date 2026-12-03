@@ -1,0 +1,76 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "849520c9d9",
+   "project_title": "Construction of Flood Mitigation Structures, Barangay Frances",
+   "quote": "Construction of Flood Mitigation Structures in Barangay Frances, Calumpit, Bulacan worth P77 million by Contractor A (incomplete project, substandard)",
+   "finding_type": "substandard",
+   "who_found": "COA",
+   "inspected": false,
+   "barangay": "Frances",
+   "municipality": "Calumpit",
+   "province": "Bulacan",
+   "amount_php": 77000000.0,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "849520c9d9",
+   "project_title": "Construction of Flood Mitigation Structures, Barangay Sta. Lucia",
+   "quote": "Construction of Flood Mitigation Structures in Barangay Sta. Lucia, Calumpit, Bulacan worth P74 million by Contractor A (90% complete on record but it was not the case on site)",
+   "finding_type": "marked_complete_not_complete",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Sta. Lucia",
+   "municipality": "Calumpit",
+   "province": "Bulacan",
+   "amount_php": 74000000.0,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "849520c9d9",
+   "project_title": "Rehabilitation of River Protection Structure in Bulusan",
+   "quote": "Rehabilitation of River Protection Structure in Bulusan, Calumpit, Bulacan worth P96.4 million by Contractor F (there is a P38.4 million discrepancy in pricing between the DPWH and the COA’s evaluated cost)",
+   "finding_type": "overpriced",
+   "who_found": "COA",
+   "inspected": false,
+   "barangay": "Bulusan",
+   "municipality": "Calumpit",
+   "province": "Bulacan",
+   "amount_php": 96400000.0,
+   "contractor": "Contractor F",
+   "notes": []
+  },
+  {
+   "source_id": "849520c9d9",
+   "project_title": "Flood Control structure, Barangays Buguion, Sergio Bayan, Balite, San Marcos, Palimbang",
+   "quote": "Barangays Buguion - Sergio Bayan - Balite - San Marcos -Palimbang Flood Control structure in Plaridel, Bulacan worth P39 million by Contractor F (government overpaid by P3 million and substandard)",
+   "finding_type": "overpriced",
+   "who_found": "COA",
+   "inspected": false,
+   "barangay": null,
+   "municipality": "Plaridel",
+   "province": "Bulacan",
+   "amount_php": 39000000.0,
+   "contractor": "Contractor F",
+   "notes": []
+  },
+  {
+   "source_id": "849520c9d9",
+   "project_title": "Reinforced Concrete River Wall, Barangay Piel",
+   "quote": "Reinforced Concrete River Wall Barangay Piel, Baliuag Bulacan worth P55 million by Contractor B (no construction found on site)",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Piel",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 55000000.0,
+   "contractor": "Contractor B",
+   "notes": []
+  }
+ ]
+}

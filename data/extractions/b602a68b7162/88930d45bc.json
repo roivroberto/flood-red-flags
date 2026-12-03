@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "88930d45bc",
+   "project_title": "Riverbank Protection Structure, Barangay San Roque",
+   "quote": "The first project, “Construction of Riverbank Protection Structure at Barangay San Roque, Baliuag, Bulacan,” worth P96,499,936.68, was found built in a different site from the approved location.",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Roque",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 96499936.68,
+   "contractor": "Contractor E",
+   "notes": []
+  },
+  {
+   "source_id": "88930d45bc",
+   "project_title": "Flood Control Structure (Revetment), Barangay Manatal",
+   "quote": "The first, “Construction of Flood Control Structure (Revetment), Purok 3 to Purok 4, Barangay Manatal, Pandi, Bulacan,” worth P92,671,196.24, had no structure at the approved site.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Manatal",
+   "municipality": "Pandi",
+   "province": "Bulacan",
+   "amount_php": 92671196.24,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "88930d45bc",
+   "project_title": "Riverbank Protection Structure, Balagtas River, Barangay San Juan (Purok 4)",
+   "quote": "The second Contractor B project, “Construction of Riverbank Protection Structure along Balagtas River, Barangay San Juan (Purok 4), Balagtas, Bulacan,” worth P74,111,867.46, was also a ghost project.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Juan",
+   "municipality": "Balagtas",
+   "province": "Bulacan",
+   "amount_php": 74111867.46,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "88930d45bc",
+   "project_title": "Riverbank Protection Structure, Balagtas River, Barangay Dalig",
+   "quote": "The fourth project, “Construction of Riverbank Protection Structure along Balagtas River, Barangay Dalig, Balagtas, Bulacan,” worth P96,499,605.25, was undertaken by another contractor",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Dalig",
+   "municipality": "Balagtas",
+   "province": "Bulacan",
+   "amount_php": 96499605.25,
+   "contractor": "another contractor",
+   "notes": []
+  }
+ ]
+}

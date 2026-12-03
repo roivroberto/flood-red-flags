@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "bce85ed664",
+   "project_title": "Flood control structure (revetment), Purok 1 to Purok 2, Barangay San Roque",
+   "quote": "The first project was for the construction of flood control structure (revetment) in Purok 1 to Purok 2, Barangay San Roque, Baliuag, Bulacan with a total contract cost of P92,688,858.48.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Roque",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 92688858.48,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "bce85ed664",
+   "project_title": "Flood-control structure along Angat River, Barangay Taal",
+   "quote": "The second project of Contractor B was for the construction of a flood-control structure along Angat River at Barangay Taal, Pulilan in Bulacan with a total contract cost of P92,710,206.94, the COA said.",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Taal",
+   "municipality": "Pulilan",
+   "province": "Bulacan",
+   "amount_php": 92710206.94,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "bce85ed664",
+   "project_title": "Riverbank Protection Structure (Package B), Barangay Bagong Silang",
+   "quote": "The third fraud audit report involved the construction of Riverbank Protection Structure (Package B) at Barangay Bagong Silang (Purok 4) in Plaridel, Bulacan for P69,480,116.94.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Bagong Silang",
+   "municipality": "Plaridel",
+   "province": "Bulacan",
+   "amount_php": 69480116.94,
+   "contractor": "Contractor C",
+   "notes": []
+  },
+  {
+   "source_id": "bce85ed664",
+   "project_title": "Riverwall at Barangay Pagala",
+   "quote": "It said that Contractor H took over the construction of Riverwall at Barangay Pagala, Sta. 00+910 to Sta. 01+310 in Baliuag, Bulacan with a total contract cost of P96,499,500.70.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Pagala",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 96499500.7,
+   "contractor": "Contractor H",
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "86f00fcaaa",
+   "project_title": "Riverbank Protection Structure, Barangay San Roque (Purok 2)",
+   "quote": "Construction of Riverbank Protection Structure at Barangay San Roque (Purok 2), Baliuag, Bulacan | Contractor B | P74.15 million",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Roque",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 74150000,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "86f00fcaaa",
+   "project_title": "Riverbank Protection Structure, Barangay San Roque (229.20 m)",
+   "quote": "Riverbank Protection Structure at Barangay San Roque, Baliuag, Bulacan (Structure spanning 229.20 linear meters) | Contractor E | P96.499 million",
+   "finding_type": "substandard",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Roque",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 96499000,
+   "contractor": "Contractor E",
+   "notes": []
+  },
+  {
+   "source_id": "86f00fcaaa",
+   "project_title": "Riverbank Protection Structure, Balagtas River, Barangay Santol",
+   "quote": "Construction of Riverbank Protection Structure at Balagtas River, Barangay Santol, Balagtas, Bulacan (Structure spanning 228.80 linear meters) | Contractor G | P96.499 million",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Santol",
+   "municipality": "Balagtas",
+   "province": "Bulacan",
+   "amount_php": 96499000,
+   "contractor": "Contractor G",
+   "notes": []
+  },
+  {
+   "source_id": "86f00fcaaa",
+   "project_title": "Riverbank Protection Structure, Barangay Caingin",
+   "quote": "Construction of Riverbank Protection Structure at Barangay Caingin, Malolos City, Bulacan (Structure spanning 203.20 linear meters) | Contractor A | P77.2 million",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Caingin",
+   "municipality": "Malolos",
+   "province": "Bulacan",
+   "amount_php": 77200000,
+   "contractor": "Contractor A",
+   "notes": []
+  }
+ ]
+}

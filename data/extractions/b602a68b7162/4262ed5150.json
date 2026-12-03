@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "4262ed5150",
+   "project_title": "Riverbank protection structure, Barangay Santa Cruz",
+   "quote": "Contractor A – Construction of riverbank protection structure at Barangay Santa Cruz, Guiguinto, Bulacan (P96.49 million), where COA found the structure was not built at the approved site and appeared to have been relocated without authority.",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Santa Cruz",
+   "municipality": "Guiguinto",
+   "province": "Bulacan",
+   "amount_php": 96490000,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "4262ed5150",
+   "project_title": "Riverbank protection structure, Barangay Iba-Ibayo",
+   "quote": "Contractor A – Construction of riverbank protection structure at Barangay Iba-Ibayo, Hagonoy, Bulacan (P77.19 million), where no structure was found at the designated site despite the project being declared 100 percent complete.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Iba-Ibayo",
+   "municipality": "Hagonoy",
+   "province": "Bulacan",
+   "amount_php": 77190000,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "4262ed5150",
+   "project_title": "Riverbank protection structure, Barangay San Jose",
+   "quote": "Contractor A – Construction of riverbank protection structure at Barangay San Jose, Calumpit, Bulacan (P77.19 million), which showed inconsistencies in project location and measurements, including markings linked to a different contract.",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Jose",
+   "municipality": "Calumpit",
+   "province": "Bulacan",
+   "amount_php": 77190000,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "4262ed5150",
+   "project_title": "Riverbank protection structure, Barangay Babatnin",
+   "quote": "Contractor D – Construction of riverbank protection structure at Barangay Babatnin, Malolos City, Bulacan (P74.12 million), where the commission found no structure at the approved site and determined that the structure identified by DPWH existed nearly a year before the contract took effect.",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Babatnin",
+   "municipality": "Malolos",
+   "province": "Bulacan",
+   "amount_php": 74120000,
+   "contractor": "Contractor D",
+   "notes": []
+  }
+ ]
+}

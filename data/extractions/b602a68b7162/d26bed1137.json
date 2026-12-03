@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "d26bed1137",
+   "project_title": "Riverbank protection, Barangay San Roque (Purok 2)",
+   "quote": "Contractor B – Riverbank protection project in Barangay San Roque (Purok 2), Baliuag, Bulacan (P74.15 million)",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Roque",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 74150000,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "d26bed1137",
+   "project_title": "Riverbank protection, Barangay San Roque",
+   "quote": "Contractor E – Riverbank protection project in Barangay San Roque, Baliuag, Bulacan (P96.50 million)",
+   "finding_type": "substandard",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Roque",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 96500000,
+   "contractor": "Contractor E",
+   "notes": []
+  },
+  {
+   "source_id": "d26bed1137",
+   "project_title": "Riverbank protection, Balagtas River, Barangay Santol",
+   "quote": "Contractor G – Riverbank protection project at Balagtas River, Barangay Santol, Balagtas, Bulacan (P96.50 million)",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Santol",
+   "municipality": "Balagtas",
+   "province": "Bulacan",
+   "amount_php": 96500000,
+   "contractor": "Contractor G",
+   "notes": []
+  },
+  {
+   "source_id": "d26bed1137",
+   "project_title": "Riverbank protection, Barangay Caingin",
+   "quote": "Contractor A – Riverbank protection project in Barangay Caingin, Malolos City, Bulacan (P77.20 million)",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Caingin",
+   "municipality": "Malolos",
+   "province": "Bulacan",
+   "amount_php": 77200000,
+   "contractor": "Contractor A",
+   "notes": []
+  }
+ ]
+}

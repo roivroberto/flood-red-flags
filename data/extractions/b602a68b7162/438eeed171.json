@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "438eeed171",
+   "project_title": "Control structure on Angat River, Sipat Section",
+   "quote": "Control structure on Angat River, Sipat Section, Plaridel, Bulacan by Contractor A, worth P92.6 million",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Sipat",
+   "municipality": "Plaridel",
+   "province": "Bulacan",
+   "amount_php": 92600000.0,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "438eeed171",
+   "project_title": "Slope protection structure and waterways, Batangay Bunsuran",
+   "quote": "Slope protection structure and waterways, Batangay Bunsuran, Pandi, Bulcan by Contractor C and another contractor worth P98.9 million",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Bunsuran",
+   "municipality": "Pandi",
+   "province": "Bulacan",
+   "amount_php": 98900000.0,
+   "contractor": "Contractor C and another contractor",
+   "notes": []
+  },
+  {
+   "source_id": "438eeed171",
+   "project_title": "Slope protection on Bocaue River, Barangay Bambang (first item)",
+   "quote": "Construction/improvement of slope protection structure and waterways on Bocaue River, Barangay Bambang by Contractor C and another contractor worth P98,999,012.87",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Bambang",
+   "municipality": "Bocaue",
+   "province": "Bulacan",
+   "amount_php": 98999012.87,
+   "contractor": "Contractor C and another contractor",
+   "notes": []
+  },
+  {
+   "source_id": "438eeed171",
+   "project_title": "Slope protection on Bocaue River, Barangay Bambang (second item)",
+   "quote": "Construction/improvement of slope protection structure and waterways on Bocaue River, Barangay Bambang by Contractor C and another contractor worth P98,999,038.556",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Bambang",
+   "municipality": "Bocaue",
+   "province": "Bulacan",
+   "amount_php": 98999038.56,
+   "contractor": "Contractor C and another contractor",
+   "notes": []
+  }
+ ]
+}

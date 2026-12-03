@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "22e9bc4e2d",
+   "project_title": "Flood Control Structure (Revetment), Purok 1 to Purok 2, Barangay San Roque",
+   "quote": "Construction of Flood Control Structure (Revetment), Purok 1 to Purok 2, Barangay San Roque, Baliuag, Bulacan – P92.689 million, Contractor B",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "San Roque",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 92689000,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "22e9bc4e2d",
+   "project_title": "Flood Control Structure along Angat River, Barangay Taal",
+   "quote": "Construction of Flood Control Structure along Angat River at Barangay Taal, Pulilan, Bulacan, P92.71 million, Contractor B",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Taal",
+   "municipality": "Pulilan",
+   "province": "Bulacan",
+   "amount_php": 92710000,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "22e9bc4e2d",
+   "project_title": "Riverbank Protection Structure (Package B), Barangay Bagong Silang",
+   "quote": "Construction of Riverbank Protection Structure (Package B) at Barangay Bagong Silang (Purok 4), Plaridel, Bulacan – P69.48 million, Contractor C",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Bagong Silang",
+   "municipality": "Plaridel",
+   "province": "Bulacan",
+   "amount_php": 69480000,
+   "contractor": "Contractor C",
+   "notes": []
+  },
+  {
+   "source_id": "22e9bc4e2d",
+   "project_title": "Riverwall at Barangay Pagala",
+   "quote": "Construction of Riverwall at Barangay Pagala in Baliuag, Bulacan – P96.5 million, Contractor H",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Pagala",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 96500000,
+   "contractor": "Contractor H",
+   "notes": []
+  }
+ ]
+}

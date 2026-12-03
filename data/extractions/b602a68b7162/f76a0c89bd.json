@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "f76a0c89bd",
+   "project_title": "Riverbank protection structure, Barangay Calero",
+   "quote": "Riverbank protection structure at Barangay Calero, Malolos City (worth P77,197,885.27)",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": false,
+   "barangay": "Calero",
+   "municipality": "Malolos",
+   "province": "Bulacan",
+   "amount_php": 77197885.27,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "f76a0c89bd",
+   "project_title": "Riverbank protection structure, Barangay Malis",
+   "quote": "Riverbank protection structure, Barangay Malis in Guiguinto town (P98,999,939.04)",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": false,
+   "barangay": "Malis",
+   "municipality": "Guiguinto",
+   "province": "Bulacan",
+   "amount_php": 98999939.04,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "f76a0c89bd",
+   "project_title": "Flood mitigation structure, Barangay Bulusan",
+   "quote": "Flood mitigation structure, Barangay Bulusan, Calumpit town (P77,199,991.76)",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": false,
+   "barangay": "Bulusan",
+   "municipality": "Calumpit",
+   "province": "Bulacan",
+   "amount_php": 77199991.76,
+   "contractor": "Contractor A",
+   "notes": []
+  },
+  {
+   "source_id": "f76a0c89bd",
+   "project_title": "Riverbank protection structure, Barangay Namayan",
+   "quote": "Riverbank protection structure, Barangay Namayan, Malolos City, Bulacan (P77,115,140.90)",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": false,
+   "barangay": "Namayan",
+   "municipality": "Malolos",
+   "province": "Bulacan",
+   "amount_php": 77115140.9,
+   "contractor": "Contractor A",
+   "notes": []
+  }
+ ]
+}

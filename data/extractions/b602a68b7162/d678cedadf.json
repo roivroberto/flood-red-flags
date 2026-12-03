@@ -1,0 +1,20 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "d678cedadf",
+   "project_title": "Flood control structure along the Angat River, Barangay Sipat",
+   "quote": "COA said the lack of required supporting documents further confirmed its assessment that the project was “non-existent.”",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Sipat",
+   "municipality": "Plaridel",
+   "province": "Bulacan",
+   "amount_php": null,
+   "contractor": "Contractor A",
+   "notes": []
+  }
+ ]
+}

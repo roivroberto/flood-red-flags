@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "1b1dd4f3a1",
+   "project_title": "Flood Control Structure along Angat River, Pulilan",
+   "quote": "Contractor B – Construction of Flood Control Structure along Angat River, Pulilan, Bulacan (P92,880,179.91)",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": null,
+   "municipality": "Pulilan",
+   "province": "Bulacan",
+   "amount_php": 92880179.91,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "1b1dd4f3a1",
+   "project_title": "Riverbank Protection Structure, Barangay Bulihan",
+   "quote": "Contractor C — Construction of Riverbank Protection Structure at Barangay Bulihan, Plaridel, Bulacan (P69,479,630.95)",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Bulihan",
+   "municipality": "Plaridel",
+   "province": "Bulacan",
+   "amount_php": 69479630.95,
+   "contractor": "Contractor C",
+   "notes": []
+  },
+  {
+   "source_id": "1b1dd4f3a1",
+   "project_title": "Slope Protection and Waterways, Barangay Bambang",
+   "quote": "Construction/Improvement of Slope Protection and Waterways, Barangay Bambang, Bocaue, Bulacan (P98,998,828.43)",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Bambang",
+   "municipality": "Bocaue",
+   "province": "Bulacan",
+   "amount_php": 98998828.43,
+   "contractor": "Contractor C and another contractor",
+   "notes": []
+  },
+  {
+   "source_id": "1b1dd4f3a1",
+   "project_title": "Slope Protection Structure along Bocaue River, Barangay Turo",
+   "quote": "Construction / Improvement of Slope Protection Structure and Waterways along Bocaue River, Barangay Turo, Bocaue, Bulacan (P98,994,958.26)",
+   "finding_type": "wrong_site",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Turo",
+   "municipality": "Bocaue",
+   "province": "Bulacan",
+   "amount_php": 98994958.26,
+   "contractor": "Contractor C and another contractor",
+   "notes": []
+  }
+ ]
+}

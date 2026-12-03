@@ -1,0 +1,62 @@
+{
+ "how": "interactive",
+ "prompt_hash": "b602a68b7162",
+ "rows": [
+  {
+   "source_id": "b905ffdfa4",
+   "project_title": "Balagtas River project",
+   "quote": "Balagtas River Project (P46.35 million): Despite full payment, no real construction was found at the approved site.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": null,
+   "municipality": "Balagtas",
+   "province": "Bulacan",
+   "amount_php": 46350000,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "b905ffdfa4",
+   "project_title": "Maycapiz-Taliptip River project",
+   "quote": "Maycapiz-Taliptip River Project (P92.59 million): This project was reported as 100% accomplished and fully paid, yet COA found no flood control structure during inspection, labeling it a “ghost project.”",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Maycapiz",
+   "municipality": null,
+   "province": "Bulacan",
+   "amount_php": 92590000,
+   "contractor": "Contractor B",
+   "notes": []
+  },
+  {
+   "source_id": "b905ffdfa4",
+   "project_title": "Barangay Piel project",
+   "quote": "Barangay Piel, Baliuag Project (P96.50 million): Satellite imagery revealed an existing flood control structure at the approved site even before the contract began.",
+   "finding_type": "pre_existing_structure",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Piel",
+   "municipality": "Baliuag",
+   "province": "Bulacan",
+   "amount_php": 96500000,
+   "contractor": "Contractor E and Contractor E (Joint Venture)",
+   "notes": []
+  },
+  {
+   "source_id": "b905ffdfa4",
+   "project_title": "Barangay Carillo project",
+   "quote": "Barangay Carillo, Hagonoy Project (P74.11 million): Despite a supposed completion date of October 3, 2024, satellite images and COA’s inspection confirmed no structure was built at the approved site.",
+   "finding_type": "ghost",
+   "who_found": "COA",
+   "inspected": true,
+   "barangay": "Carillo",
+   "municipality": "Hagonoy",
+   "province": "Bulacan",
+   "amount_php": 74110000,
+   "contractor": "Contractor D",
+   "notes": []
+  }
+ ]
+}
