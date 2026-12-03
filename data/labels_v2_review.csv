@@ -1,0 +1,4 @@
+group_id,title,barangay,municipality,province,amount_php,contractor,finding_types,n_sources,sources,tier,contract_ids,n_candidates
+4,"Flood Control structure, Barangays Buguion, Sergio Bayan, Balite, San Marcos, Palimbang",,Plaridel,Bulacan,39000000.0,Contractor F,overpriced,1,849520c9d9,2,,0
+27,"Flood mitigation structures, Barangay San Nicolas",San Nicolas,Hagonoy,Bulacan,77199997.92,Contractor A,ghost,1,578d730ab4,1,23CC0109|24CC0655|23CC0108,3
+41,"Riverbank protection structure (Phase IV), Barangay San Roque",San Roque,Baliuag,Bulacan,72370000.0,Contractor A,wrong_site,1,9a51b60c83,1,23CC0254|23CC0282|23CC0255,3

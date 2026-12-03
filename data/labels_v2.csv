@@ -1,0 +1,40 @@
+group_id,title,barangay,municipality,province,amount_php,contractor,finding_types,n_sources,sources,tier,contract_ids,n_candidates
+1,"Construction of Flood Mitigation Structures, Barangay Frances",Frances,Calumpit,Bulacan,77000000.0,Contractor A,substandard,1,849520c9d9,2,24CC0190|24CC0012|23CC0123,3
+2,"Construction of Flood Mitigation Structures, Barangay Sta. Lucia",Sta. Lucia,Calumpit,Bulacan,74000000.0,Contractor A,marked_complete_not_complete,1,849520c9d9,1,23CC0566|24CC0175|23CC0105,3
+3,Rehabilitation of River Protection Structure in Bulusan,Bulusan,Calumpit,Bulacan,96400000.0,Contractor F,overpriced,1,849520c9d9,2,22CC0058|25CC0091|23CC0474,3
+5,"Reinforced Concrete River Wall, Barangay Piel",Piel,Baliuag,Bulacan,55000000.0,Contractor B,ghost,1,849520c9d9,1,25CC0252,1
+6,"Control structure on Angat River, Sipat Section",Sipat,Plaridel,Bulacan,92600000.0,Contractor A,ghost,2,438eeed171|d678cedadf,1,24CC0144|25CC0249|25CC0300,3
+7,"Slope protection structure and waterways, Batangay Bunsuran",Bunsuran,Pandi,Bulacan,98900000.0,"Contractor C and another contractor",ghost,1,438eeed171,1,24CC0297|24CC0298|24CC0047,3
+8,"Slope protection on Bocaue River, Barangay Bambang (first item)",Bambang,Bocaue,Bulacan,98999012.87,Contractor C and another contractor,pre_existing_structure,2,1b1dd4f3a1|438eeed171,1,24CC0403|24CC0402|24CC0149,3
+9,"Flood Control Structure along Angat River, Pulilan",,Pulilan,Bulacan,92880179.91,Contractor B,wrong_site,1,1b1dd4f3a1,1,24CC0592|25CC0196|24CC0593,3
+10,"Riverbank Protection Structure, Barangay Bulihan",Bulihan,Plaridel,Bulacan,69479630.95,Contractor C,wrong_site,1,1b1dd4f3a1,1,25CC0151|25CC0132|25CC0154,3
+11,"Slope Protection Structure along Bocaue River, Barangay Turo",Turo,Bocaue,Bulacan,98994958.26,Contractor C and another contractor,wrong_site,1,1b1dd4f3a1,1,24CC0401|24CC0028|24CC0289,3
+12,"Flood control structure (revetment), Purok 1 to Purok 2, Barangay San Roque",San Roque,Baliuag,Bulacan,92688858.48,Contractor B,ghost,2,22e9bc4e2d|bce85ed664,1,25CC0251|24CC0030|24CC0024,3
+13,"Flood-control structure along Angat River, Barangay Taal",Taal,Pulilan,Bulacan,92710206.94,Contractor B,ghost|pre_existing_structure,2,22e9bc4e2d|bce85ed664,1,25CC0196|24CC0592|24CC0593,3
+14,"Riverbank Protection Structure (Package B), Barangay Bagong Silang",Bagong Silang,Plaridel,Bulacan,69480116.94,"Contractor C",ghost,2,22e9bc4e2d|bce85ed664,1,25CC0148|25CC0154|25CC0132,3
+15,Riverwall at Barangay Pagala,Pagala,Baliuag,Bulacan,96499500.7,"Contractor H",ghost,2,22e9bc4e2d|bce85ed664,1,23CC0157|23CC0146|23CC0131,3
+16,"Riverbank Protection Structure, Barangay San Roque",San Roque,Baliuag,Bulacan,96499936.68,Contractor E,substandard|wrong_site,3,86f00fcaaa|88930d45bc|d26bed1137,1,24CC0024|24CC0023|24CC0030,3
+17,"Flood Control Structure (Revetment), Barangay Manatal",Manatal,Pandi,Bulacan,92671196.24,Contractor B,ghost,1,88930d45bc,1,25CC0107|25CC0247|24CC0049,3
+18,"Riverbank Protection Structure, Balagtas River, Barangay San Juan (Purok 4)",San Juan,Balagtas,Bulacan,74111867.46,Contractor B,ghost,1,88930d45bc,1,25CC0155|24CC0651|23CC0538,3
+19,"Riverbank Protection Structure, Balagtas River, Barangay Dalig",Dalig,Balagtas,Bulacan,96499605.25,another contractor,wrong_site,1,88930d45bc,1,24CC0005|25CC0246|24CC0595,3
+20,Balagtas River project,,Balagtas,Bulacan,46350000.0,Contractor B,ghost,1,b905ffdfa4,1,25CC0241|24CC0665|19CC0066,3
+21,Maycapiz-Taliptip River project,Maycapiz,,Bulacan,92590000.0,Contractor B,ghost,1,b905ffdfa4,1,24CC0604|24CC0602,2
+22,Barangay Piel project,Piel,Baliuag,Bulacan,96500000.0,"Contractor E and Contractor E (Joint Venture)",pre_existing_structure,1,b905ffdfa4,1,24CC0040|24CC0045|23CC0131,3
+23,Barangay Carillo project,Carillo,Hagonoy,Bulacan,74110000.0,Contractor D,ghost,1,b905ffdfa4,1,24CC0181|24CC0011|24CC0185,3
+24,"Riverbank protection, Barangay San Roque (Purok 2)",San Roque,Baliuag,Bulacan,74150000.0,Contractor B,wrong_site,2,86f00fcaaa|d26bed1137,1,25CC0063|24CC0093|24CC0025,3
+25,"Riverbank protection, Balagtas River, Barangay Santol",Santol,Balagtas,Bulacan,96500000.0,Contractor G,pre_existing_structure,2,86f00fcaaa|d26bed1137,1,24CC0596|24CC0001|23CC0089,3
+26,"Riverbank protection, Barangay Caingin",Caingin,Malolos,Bulacan,77200000.0,Contractor A,ghost,2,86f00fcaaa|d26bed1137,1,24CC0010|24CC0008|24CC0015,3
+28,"Riverbank Protection Structure, Barangay Iba",Iba,Hagonoy,Bulacan,74199192.34,Contractor A,wrong_site,1,578d730ab4,1,24CC0342|25CC0067|24CC0014,3
+29,"Flood control structure along Guiguinto River, Malis Section",Malis,Guiguinto,Bulacan,96499968.29,Contractor A,pre_existing_structure,1,578d730ab4,1,24CC0142|23CC0127|23CC0099,3
+30,"Flood control structure, Barangay Virgen Delos Flores, Sta. Barbara and Tiaong",Virgen Delos Flores,Baliuag,Bulacan,49498039.75,Contractor A and Contractor B joint venture,wrong_site,1,578d730ab4,1,22CC0308|22CC0316|22CC0293,3
+31,"Riverbank protection structure, Barangay Calero",Calero,Malolos,Bulacan,77197885.27,Contractor A,ghost,1,f76a0c89bd,2,24CC0034|24CC0328|24CC0393,3
+32,"Riverbank protection structure, Barangay Malis",Malis,Guiguinto,Bulacan,98999939.04,Contractor A,ghost,1,f76a0c89bd,2,24CC0055|24CC0142|23CC0127,3
+33,"Flood mitigation structure, Barangay Bulusan",Bulusan,Calumpit,Bulacan,77199991.76,Contractor A,ghost,1,f76a0c89bd,2,23CC0156|25CC0072|23CC0123,3
+34,"Riverbank protection structure, Barangay Namayan",Namayan,Malolos,Bulacan,77115140.9,Contractor A,ghost,1,f76a0c89bd,2,24CC0033|24CC0197|24CC0032,3
+35,"Riverbank protection structure, Barangay Santa Cruz",Santa Cruz,Guiguinto,Bulacan,96490000.0,Contractor A,wrong_site,1,4262ed5150,1,24CC0052|24CC0150|25CC0170,3
+36,"Riverbank protection structure, Barangay Iba-Ibayo",Iba-Ibayo,Hagonoy,Bulacan,77190000.0,Contractor A,ghost,1,4262ed5150,1,24CC0014|24CC0191|24CC0019,3
+37,"Riverbank protection structure, Barangay San Jose",San Jose,Calumpit,Bulacan,77190000.0,Contractor A,wrong_site,1,4262ed5150,1,24CC0017|24CC0196|23CC0106,3
+38,"Riverbank protection structure, Barangay Babatnin",Babatnin,Malolos,Bulacan,74120000.0,Contractor D,pre_existing_structure,1,4262ed5150,1,24CC0087|24CC0328|24CC0266,3
+39,"Reinforced concrete flood control structure, Barangay Santa Monica (Purok 6 to 7)",Santa Monica,Hagonoy,Bulacan,67550000.0,Contractor B,ghost,1,9a51b60c83,1,24CC0195|23CC0271|24CC0192,3
+40,"Riverbank protection structure, Barangay Malibong Bata",Malibong Bata,Pandi,Bulacan,39600000.0,Contractor B,wrong_site,1,9a51b60c83,1,24CC0356,1
+42,"Flood control structure along Angat River, Lumang Bayan Section",Lumang Bayan,Plaridel,Bulacan,96500000.0,Contractor A,pre_existing_structure,1,9a51b60c83,1,24CC0468|24CC0079|24CC0144,3

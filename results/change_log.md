@@ -24,3 +24,9 @@ b) Contractor A under A scoring 0 of 16 at k=50 is not a bug. Family normalisati
 c) repeat_budget (rounded to 100k) is saturated, not buggy. Score distribution over the 860 pool projects: 0: 58, 1: 58, 2: 18, 3 or more: 726 (max 106). The top 50 and top 100 are all one cluster at a rounded budget of 72,400,000 with score 106, which has 107 tied projects. Which of them rank in the top 50 is decided by the seeded tie-break. Labeled projects mostly sit in other clusters (77.2M, 96.5M, 99.0M), so the method finds 0 and 1. The exact-match version has 830 projects at 0, 4 at 1 and 26 at 3 or more, so its top 30 are real repeats and the other 20 are tie-break draws.
 
 d) Duplicate groups. No contract ID appears in two groups, and the label file has no duplicate contract rows. Candidate IDs: row 6: 24CC0592, 25CC0195; row 7: 25CC0132, 25CC0151; row 8: 24CC0149; row 9: 24CC0401; row 14: 25CC0054, 25CC0063; row 15: 24CC0023, 24CC0030; row 31: 24CC0297, 24CC0298; row 32: 24CC0151, 24CC0402, 24CC0403. Labels were not changed. Note that 25CC0151 (row 7) and 24CC0151 (row 32) are different IDs.
+
+## 3 Dec 2026, stage 1 outcome
+
+- Primary endpoint labels stay the 42 hand-built groups. The pipeline confirmed 39 of 42 and found 3 groups for human review. None were added as labels.
+- The leave-one-office-out gate (15 groups outside Bulacan 1st DEO) failed with 0 groups. The split is reported as infeasible.
+- The human-sample step covered all 3 new groups, since fewer than 30 exist. They stay unconfirmed.
