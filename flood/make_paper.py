@@ -28,7 +28,8 @@ def section(path: Path, heading: str) -> str:
 
 
 def build(body: str, root: Path = ROOT) -> str:
-    return MARK.sub(lambda m: section(root / m.group(1), m.group(2)), body)
+    # body.md sits one folder deeper than paper.md, so its image paths lose one level.
+    return MARK.sub(lambda m: section(root / m.group(1), m.group(2)), body).replace("](../../assets/", "](../assets/")
 
 
 def main() -> None:
