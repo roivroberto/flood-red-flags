@@ -6,6 +6,21 @@ Not in this test. On 37 audited projects from one district office, the flags did
 
 ![Dot plot of audited projects found out of 37 for each method, at the top 50 and top 100 of 860 projects. Only the budget sort sits clearly outside the grey band of random results. The red-flag rule and the other baselines sit inside it.](assets/results.png)
 
+## Version 2
+
+Version 2 tests the same question with 42 named groups, fitted models and a fair split. The negative result holds. Under a contractor-family split, the better fitted model does not beat sorting by contract size (one-sided p = 0.93 at the top 50). Bid-stage flags from PhilGEPS and network features add nothing. Named projects do differ from look-alikes of the same year and budget, but not enough to rank them near the top.
+
+Stages that found little: no labeled groups exist outside Bulacan 1st DEO, so leave-one-office-out and train-early, test-later splits are infeasible. Two of six bid-stage flags never fire.
+
+- Paper: [`docs/paper.md`](docs/paper.md), built by `python -m flood.make_paper`
+- Plain explanation of each stage: [`docs/explain/`](docs/explain/)
+- Plan, fixed in git before the work: [`docs/plan-v2.md`](docs/plan-v2.md)
+- Answer key datasheet: [`docs/datasheet.md`](docs/datasheet.md). Model cards: [`docs/model-cards/`](docs/model-cards/)
+- Explorer: open [`docs/explorer/index.html`](docs/explorer/index.html) in a browser
+- Results: `results/stage2.md` to `results/stage5.md`
+
+The sections below describe version 1.
+
 ## Why test this
 
 Several public tools flag flood control projects as suspicious. The UP NCPAG GRIT Laboratory ran its FAIL Checker over nearly 10,000 DPWH flood control projects. It reports potential anomalies in about 9 in 10 ([Zenodo record, 27 Oct 2025](https://zenodo.org/records/17515640)). A flag list that long is hard to check against anything. The useful question is whether flags land on projects an auditor has already examined and named. I did not find a public tool that reports that, as of 2 Dec 2026.

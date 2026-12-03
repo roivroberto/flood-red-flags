@@ -11,6 +11,7 @@ merged into families, so results will not match the published tables.
 from __future__ import annotations
 
 import csv
+import hashlib
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -41,9 +42,42 @@ def private_patterns() -> dict[str, tuple[str, ...]]:
     return {k: tuple(v) for k, v in out.items()}
 
 
+ROOT_DATA = Path(__file__).resolve().parent.parent / "data"
+KEY = ROOT_DATA / "contractor_key.csv"
+
+
+def id_hash(contractor_id: str) -> str:
+    """Pseudonym of a PhilGEPS contractor ID. Anyone holding the public DPWH file can recompute it,
+    so this hides names without making a contractor anonymous."""
+    return hashlib.sha256(f"flood-red-flags:{contractor_id}".encode()).hexdigest()[:16]
+
+
+@lru_cache(maxsize=1)
+def hashed_key() -> dict[str, str]:
+    """{id hash: family letter} from data/contractor_key.csv, or {} when the file is absent."""
+    if not KEY.exists():
+        return {}
+    with open(KEY, newline="") as fh:
+        return {r["id_hash"]: r["family"] for r in csv.DictReader(fh)}
+
+
+def _family_by_hash(name: str) -> str | None:
+    key = hashed_key()
+    ids = re.findall(r"\((\d{2,6})\)", name)
+    letters = {key[h] for h in map(id_hash, ids) if h in key}
+    for fam in FAMILY_ORDER:
+        if fam in letters:
+            return _family_name(fam)
+    return None
+
+
 def contractor_family(name: str, patterns: dict[str, tuple[str, ...]] | None = None) -> str:
     n = name.upper()
     pats = private_patterns() if patterns is None else patterns
+    if not pats and re.search(r"\(\d{2,6}\)", n):
+        fam = _family_by_hash(n)
+        if fam:
+            return fam
     for fam in FAMILY_ORDER:
         members = [k for k, v in CODE_FAMILY.items() if v == fam] + [fam]
         if any(re.search(rf"\bCONTRACTOR {m}\b", n) for m in members):
