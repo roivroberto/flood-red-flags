@@ -1,6 +1,6 @@
 # Extractor consistency check
 
-A consistency check, not a validation. See `docs/plan-v2.md`, stage 1, step 6.
+A consistency check, not a validation. See `docs/plan.md`, label pipeline, step 6.
 
 ## original 37 groups
 - hand groups: 37

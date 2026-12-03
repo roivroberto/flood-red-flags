@@ -1,6 +1,6 @@
-# Post-hoc reporting fixes (not pre-registered)
+# Post-hoc reporting fixes (not fixed in advance)
 
-Added after a reviewer pass over results.md. Rule 1, k, labels, the family merges and the pool rule are unchanged; every method gets the same treatment. results.md (seed-0 tie-break) is kept as the pre-registered table. Flags are candidates for review. COA findings are audit allegations, not court rulings. Unlabeled does not mean clean.
+Added after a reviewer pass over results.md. Rule 1, k, labels, the family merges and the pool rule are unchanged; every method gets the same treatment. results.md (seed-0 tie-break) is kept as the table fixed in advance. Flags are candidates for review. COA findings are audit allegations, not court rulings. Unlabeled does not mean clean.
 
 Caveats the reviewer raised:
 - Rule 1 scores are integers, so large groups of projects tie. The seed-0 numbers in results.md depend on that one shuffle; the expected-found numbers here average over tie-breaks.

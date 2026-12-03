@@ -6,7 +6,7 @@ No difference found. Philippine auditors named a set of flood control projects a
 
 ## 1. Question
 
-Public tools flag many flood control projects as suspicious. A long flag list is hard to check against anything. A better question is whether flags land on projects that auditors have already examined and named. Version 1 of this repo tested that on 37 projects. Flags did no better than random picks, and a sort by contract size did better. Version 2 repeats the test with more labels where they exist. It adds fitted models, a fair split and a check on how projects came to be named.
+Public tools flag many flood control projects as suspicious. A long flag list is hard to check against anything. A better question is whether flags land on projects that auditors have already examined and named. The study answers it in three steps. First, two simple rules were fixed in git and tested on the first 37 groups. They did no better than random picks, and a sort by contract size did better. Second, a benchmark on all 42 groups, the 37 plus five found later, tests fitted models on a fair split. Third, matched controls, bid-stage flags and network features look for any signal and ask how projects came to be named.
 
 Terms. COA is the Commission on Audit. DPWH is the Department of Public Works and Highways. A COA finding is an allegation in an audit report, not a court ruling. Contractors appear as codes.
 
@@ -22,7 +22,7 @@ Terms. COA is the Commission on Audit. DPWH is the Department of Public Works an
 
 ## 3. Methods
 
-Baselines: random order, budget sort, repeated budget, biggest contractor, and two simple rules from version 1. Fitted models: logistic regression with an L2 penalty, small boosted trees, and a bagged positive-unlabeled variant. The positive-unlabeled variant lowers variance. It does not correct for how projects were named, because the labels are not a random sample of positives.
+Baselines: random order, budget sort, repeated budget, biggest contractor, and two simple rules fixed before the models. Fitted models: logistic regression with an L2 penalty, small boosted trees, and a bagged positive-unlabeled variant. The positive-unlabeled variant lowers variance. It does not correct for how projects were named, because the labels are not a random sample of positives.
 
 **Split.** Contractor family. Folds are families A, B and C and one fold of all smaller families. A model never trains on the family it ranks. Training labels are removed from the ranking pool, and every method ranks the same fold pool.
 
@@ -75,7 +75,13 @@ The better fitted model finds three groups fewer than budget sort. The data coul
 Average precision is computed inside each fold pool and averaged by group, so the random row is its reference.
 The setup-check row ranks by a logistic fit on log budget alone. It must equal budget sort, because the fit is monotone in budget. It does, which supports the split and the tie handling.
 
-![Gain curve: share of label groups found in the top k](../../assets/stage2_gain.png)
+![Groups found in the top 50 and top 100 by each method. The size sort finds 8.0 in the top 50 and no fitted model beats it there.](../../assets/main.png)
+
+At the top 100, PU bagging finds 19.0 groups against 14.0 for the size sort. The primary test was fixed at the top 50, so that gap is a lead. At the top 50 the same model finds 4.0.
+
+![Groups found in the top 50 by contractor family held out of training.](../../assets/by_family.png)
+
+Most groups found sit in Contractor A and Contractor C. Rule 1 finds 4.8 of the 6 Contractor C groups and none elsewhere, so it behaves like a contractor flag.
 
 ### 4.3 Negative control
 
@@ -87,6 +93,8 @@ The setup-check row ranks by a logistic fit on log budget alone. It must equal b
 | boosted trees | +0.030 | -0.086 to +0.143 | -0.095 | 0.990 |
 
 With placebo labels matched on year and budget, the models do about as well as on the real labels. Nothing separates the real result from chance.
+
+![Real result against 200 placebo label sets for each fitted model.](../../assets/placebo.png)
 
 ### 4.4 Leakage check
 
@@ -118,7 +126,7 @@ A graph of offices and contractors from 248,220 projects adds six features, each
 | same start date count | +14.56 | 0.001 |
 | budget (check: matching should remove it) | +5.718e+04 | 0.316 |
 
-Named projects score higher than look-alikes of the same year and a budget within 3% on rule 1, contractor share and same-start-date count. The budget check row shows no imbalance. A first run used a 10% budget tolerance. Its budget check row showed labeled projects at slightly higher budgets, so the tolerance was tightened to 3% after seeing results. Both runs are in `results/stage2_matched.md`, and the conclusions agree. Rosenbaum bounds ask how much hidden selection a result can absorb.
+Named projects score higher than look-alikes of the same year and a budget within 3% on rule 1, contractor share and same-start-date count. The budget check row shows no imbalance. A first run used a 10% budget tolerance. Its budget check row showed labeled projects at slightly higher budgets, so the tolerance was tightened to 3% after seeing results. Both runs are in `results/matched_controls.md`, and the conclusions agree. Rosenbaum bounds ask how much hidden selection a result can absorb.
 
 | score | p at Gamma = 1 | Gamma where p passes 0.05 |
 |---|---|---|
@@ -147,7 +155,7 @@ A negative result here has three possible meanings. The flags may carry no infor
 - Large contracts draw audits and news coverage. The size sort probably wins for that reason.
 - It covers one office and 42 groups, most from three contractor families. A gap of a few groups is noise.
 - Unlabeled projects are not clean. Some may hold unreported problems, which pushes every comparison toward no difference.
-- The scores in the matched tests were chosen after version 1, so those tests are exploratory.
+- The scores in the matched tests were chosen after the rule test, so those tests are exploratory.
 - The matched tests and the bounds use different statistics and give different strengths for contractor share.
 
 ## 6. Related work
@@ -161,14 +169,15 @@ Raw data and private files are not in the repo. Get the DPWH parquet and the Phi
 | Result | Command | Output | Runs |
 |---|---|---|---|
 | Label pipeline check | `python -m flood.extract.eval_extractor` | `results/extractor_check.md` | 1 |
-| Primary endpoint, all methods | `python -m flood.stage2 DPWH` | `results/stage2.md` | 300 tie-breaks, 500 bootstrap draws, 200 placebo sets, 200,000 sign flips |
-| Matched controls | `python -m flood.stage2_matched DPWH` | `results/stage2_matched.md` | 20,000 permutations |
-| Bid-stage flags | `python -m flood.stage3 DPWH PHILGEPS` | `results/stage3.md` | 300 tie-breaks, 200 bootstrap draws |
-| Network features | `python -m flood.stage4 DPWH` | `results/stage4.md` | 300 tie-breaks, 200 bootstrap draws |
-| Rosenbaum bounds | `python -m flood.stage5 DPWH PHILGEPS` | `results/stage5.md` | 100,000 draws at Gamma 1 |
+| Primary endpoint, all methods | `python -m flood.run_benchmark DPWH` | `results/benchmark.md` | 300 tie-breaks, 500 bootstrap draws, 200 placebo sets, 200,000 sign flips |
+| Matched controls | `python -m flood.run_matched DPWH` | `results/matched_controls.md` | 20,000 permutations |
+| Bid-stage flags | `python -m flood.run_bidstage DPWH PHILGEPS` | `results/bid_stage.md` | 300 tie-breaks, 200 bootstrap draws |
+| Network features | `python -m flood.run_network DPWH` | `results/network.md` | 300 tie-breaks, 200 bootstrap draws |
+| Figures | `python -m flood.make_figures` | `assets/main.png`, `assets/by_family.png`, `assets/placebo.png` | 1 |
+| Rosenbaum bounds | `python -m flood.run_bounds DPWH PHILGEPS` | `results/bounds.md` | 100,000 draws at Gamma 1 |
 | This paper | `python -m flood.make_paper` | `docs/paper.md` | 1 |
 
-A re-run of all of these on 3 December 2026 reproduced the committed result files exactly. Each stage has a plain explanation in `docs/explain/`.
+A re-run of all of these on 3 December 2026 reproduced the committed result files exactly. Each part has a plain explanation in `docs/explain/`.
 
 The contractor key built at `data/contractor_key.csv` is hashed and kept out of the repo. Hashing hides names. It does not make a contractor anonymous. PhilGEPS contractor IDs are short numbers, so anyone can hash every possible ID and match the key, with no data file needed. Publishing it would let a reader recover which real contractor each code stands for.
 

@@ -1,4 +1,4 @@
-"""Within-price-band test, as pre-registered in the README. Nothing here is tuned.
+"""Within-price-band test, as fixed in advance in git. Nothing here is tuned.
 
 Usage: python -m flood.bands data/raw/dpwh.parquet
 """
@@ -71,7 +71,7 @@ def main(path: str) -> None:
     out = [
         "# Within-band test", "",
         f"- Scoring pool: {len(pool):,} projects; labeled projects (all candidate contracts of label groups) in the pool: {int(is_labeled.sum())}",
-        "- Bands: budget quartiles of the pool; second stratum Contractor A family only. Pre-registered in README.md before this run.",
+        "- Bands: budget quartiles of the pool; second stratum Contractor A family only. Fixed in advance in git (docs/rule-test-plan.md) before this run.",
         "- Statistic: mean rank percentile of labeled projects within the stratum (1 = ranked first, about 0.5 at random), "
         f"one-sided permutation p over {N_PERM:,} permutations of which projects are labeled.",
         "- Cells with fewer than 5 labeled projects are small; read them as descriptive only.", "",

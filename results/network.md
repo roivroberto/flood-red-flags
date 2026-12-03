@@ -1,4 +1,4 @@
-# Stage 4: network features (exploratory)
+# Network features (exploratory)
 
 Flags are candidates for review, not findings. Graph built from all 248,220 DPWH projects. Each project's features use only projects that started before its start month. Contractor-family split only, because these features can memorize contractor identity under other splits.
 

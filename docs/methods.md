@@ -43,8 +43,8 @@ python -m flood.evaluate data/raw/dpwh.parquet     # results/results.md
 python -m flood.posthoc data/raw/dpwh.parquet      # results/results_posthoc.md
 python -m flood.bands data/raw/dpwh.parquet        # results/bands.md
 python -m flood.holdout data/raw/dpwh.parquet      # results/holdout.md
-python -m flood.figure data/raw/dpwh.parquet       # assets/results.png and assets/results.svg
-python -m flood.social_card data/raw/dpwh.parquet  # assets/social-card.png
+python -m flood.run_benchmark data/raw/dpwh.parquet  # results/benchmark.md and results/benchmark_groups.csv
+python -m flood.make_figures                         # assets/main.png, by_family.png, placebo.png
 ```
 
-Contractor codes: the file that maps codes to names, `data/private/contractor_codes.csv`, is not published. Without it, names in the DPWH data are not merged into families, so family rows and rule 1's contractor indicator will not match the published tables.
+Contractor codes: the file that maps codes to names, `data/private/contractor_codes.csv`, is not published. Without it, names in the DPWH data are not merged into families. Family rows and rule 1's contractor indicator then will not match the published tables.

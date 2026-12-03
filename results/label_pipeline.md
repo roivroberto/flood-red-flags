@@ -1,4 +1,4 @@
-# Stage 1 summary
+# Label pipeline summary
 
 - pipeline groups: 42
 - confirmed against hand labels: 39

@@ -1,13 +1,13 @@
-# Stage 5: audit selection and Rosenbaum bounds
+# Audit selection and Rosenbaum bounds
 
 ## The worry
 
 The labels are not a random sample of bad projects. COA's fraud audit reached every Bulacan 1st DEO flood control project in its window, but only some were reported. Being named depends on what auditors reached first and what the press picked up. A flag could separate named projects from others because of that selection, not because of fraud.
 
-## What this stage does
+## What this part does
 
-1. **Matched controls** (stage 2 results). Each named project is paired with unnamed projects of the same year and nearly the same budget. A permutation test asks whether a flag separates the named one from its pairs.
-2. **Rosenbaum bounds** (this stage). Suppose a hidden factor made one project in a pair more likely to be the named one. Gamma is the odds ratio of that factor. The bound gives the Gamma where the result stops being significant.
+1. **Matched controls** (benchmark results). Each named project is paired with unnamed projects of the same year and nearly the same budget. A permutation test asks whether a flag separates the named one from its pairs.
+2. **Rosenbaum bounds** (this part). Suppose a hidden factor made one project in a pair more likely to be the named one. Gamma is the odds ratio of that factor. The bound gives the Gamma where the result stops being significant.
 
 ## How the bound is computed
 

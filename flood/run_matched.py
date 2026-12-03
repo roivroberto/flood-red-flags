@@ -1,4 +1,4 @@
-"""Run the matched-control test for the simple flag scores. Usage: python -m flood.stage2_matched data/raw/dpwh.parquet"""
+"""Run the matched-control test for the simple flag scores. Usage: python -m flood.run_matched data/raw/dpwh.parquet"""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import pandas as pd
 
 from flood import baselines, rule2, rules
 from flood.features import build_features
-from flood.labels_v2 import load_hand_groups
+from flood.hand_groups import load_hand_groups
 from flood.loader import load_dpwh
 from flood.matched import build_sets, permutation_p
 from flood.pool import scoring_pool
@@ -38,13 +38,13 @@ def main(path: str) -> None:
         "all candidates, budget within 3%": (groups, 0.03),
     }
     out = [
-        "# Stage 5, analysis 1: matched controls",
+        "# Matched controls",
         "",
         "Flags are candidates for review, not findings. Unlabeled does not mean clean.",
         "",
         "Each labeled contract is matched to up to 5 unlabeled pool projects of the same infra year with a budget within 10% (3% in the last table). "
         "The test asks whether the labeled project scores higher than its matches. One-sided permutation test inside matched sets, 20,000 draws. "
-        "Exploratory: the author chose these scores after seeing version 1 results. "
+        "Exploratory: the author chose these scores after seeing the rule test results. "
         "The 10% tolerance was run first. Its budget check row showed labeled projects at slightly higher budgets, so the 3% tolerance was added and is the one the paper uses. Both are reported.",
         "",
     ]
@@ -56,7 +56,7 @@ def main(path: str) -> None:
             obs, p = permutation_p(v.to_numpy(float), sets, rng)
             out.append(f"| {s} | {obs:+.4g} | {p:.3f} |")
         out.append("")
-    (ROOT / "results" / "stage2_matched.md").write_text("\n".join(out))
+    (ROOT / "results" / "matched_controls.md").write_text("\n".join(out))
     print("\n".join(out))
 
 

@@ -1,4 +1,4 @@
-# Stage 2: benchmark on the audited pool
+# Benchmark on the audited pool
 
 Flags are candidates for review, not findings. COA findings are audit allegations. Unlabeled does not mean clean.
 

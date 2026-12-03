@@ -1,20 +1,20 @@
-# Plan for version 2
+# Study plan, written before the analysis
 
-Draft of 3 Dec 2026, revised the same day after an adversarial review. Fixed in advance in git: this file is committed before any version 2 code is scored. Later changes go in `results/change_log.md`, with the reason.
+Draft of 3 Dec 2026, revised the same day after an adversarial review. Fixed in advance in git: this file is committed before any benchmark code is scored. Later changes go in `results/change_log.md`, with the reason.
 
 ## The question
 
-Version 1 asked whether simple red flags land on flood control projects that auditors named. On 37 projects from one office, they did not. Sorting by contract size did better.
+The rule test asked whether simple red flags land on flood control projects that auditors named. On 37 projects from one office, they did not. Sorting by contract size did better.
 
-Version 2 asks the same question with more labels where they exist, a fitted model and a fair evaluation. If the negative result survives, the repo says so.
+The full study asks the same question with more labels where they exist, a fitted model and a fair evaluation. If the negative result survives, the repo says so.
 
 ## What stays the same
 
 - Flags are candidates for review. The repo accuses no one.
 - Contractors appear as codes in all prose and tables.
-- The repo stays private until Roi decides otherwise.
+- The repo stays private until the author decides otherwise.
 - COA findings are allegations in audit reports, not court rulings.
-- A project group counts as found if its best ranked candidate contract is in the top k. A strict version uses the worst ranked candidate, as in version 1.
+- A project group counts as found if its best ranked candidate contract is in the top k. A strict version uses the worst ranked candidate, as in the rule test.
 
 ## What the review changed
 
@@ -29,7 +29,7 @@ An adversarial review found these problems in the first draft. Each is fixed bel
 
 ## Primary pool and endpoint
 
-Primary pool: Bulacan 1st DEO flood control projects in the COA audit window, the 860 projects of version 1. Labels exist only here, so a pool of this size tests whether flags find named projects among comparable ones.
+Primary pool: Bulacan 1st DEO flood control projects in the COA audit window, the same 860 projects as the rule test. Labels exist only here, so a pool of this size tests whether flags find named projects among comparable ones.
 
 National scoring of all 34,079 flood control projects is descriptive only. It shows where a fitted model puts projects elsewhere. It is not evaluated, because no labels exist there.
 
@@ -37,18 +37,18 @@ Primary endpoint, fixed now: the paired difference in tie-aware recall at k=50, 
 
 Power note: with about 42 groups, a difference of a few groups is within noise. The write-up states the smallest difference the data could detect.
 
-## Stages
+## Steps
 
-Each stage is one branch and one pull request. Each ends with a plain summary for Roi and a short `docs/explain/` page. The page covers what the stage does, why, how to defend it, and how it could be wrong.
+Each step is one branch and one pull request. Each ends with a plain summary and a short `docs/explain/` page. The page covers what the part does, why, how to defend it, and how it could be wrong.
 
-### Stage 0. Setup and pilots (one day)
+### Step 0. Setup and pilots (one day)
 
 - Pinned environment, tests in continuous integration, and the DPWH snapshot date recorded in the datasheet.
 - Field audit of the DPWH file: for each field, whether it is known at award. The file is a snapshot taken after the scandal, so budgets and coordinates may have changed. Fields that fail the audit are not used.
-- PhilGEPS join pilot on Roi's Mac, using the 42 labeled groups and 200 random pool projects. Report the match rate separately for labeled and unlabeled projects. A gap is treated as possible leakage, because a project's match status could itself track its irregularity.
-- A list of features motivated by version 1 results (same exact budget, same start date, contractor share). On Bulacan labels these are exploratory, not confirmatory.
+- PhilGEPS join pilot on the author's Mac, using the 42 labeled groups and 200 random pool projects. Report the match rate separately for labeled and unlabeled projects. A gap is treated as possible leakage, because a project's match status could itself track its irregularity.
+- A list of features motivated by the rule test results (same exact budget, same start date, contractor share). On Bulacan labels these are exploratory, not confirmatory.
 
-### Stage 1. Answer key at scale (LLM extraction, timeboxed)
+### Step 1. Answer key at scale (LLM extraction, timeboxed)
 
 Goal: widen the label set where public sources allow, and show the extraction method.
 
@@ -66,7 +66,7 @@ Timebox: two days. One targeted attempt at the COA 2024 annual audit report and 
 
 Gate: if fewer than 15 groups outside Bulacan 1st DEO exist afterwards, leave-one-office-out is reported as infeasible.
 
-### Stage 2. Benchmark on the audited pool
+### Step 2. Benchmark on the audited pool
 
 Features come from fields known at award only. They are budget, budget relative to the office and year, planned duration, start month, and contractor share of the office. They also include counts of earlier projects in the office with the same exact budget, the same start date or the same coordinates. Counts use only projects that started earlier.
 
@@ -74,21 +74,21 @@ Status and progress are not predictors. COA's findings cite them, for example a 
 
 Methods:
 
-- Random, budget sort, repeated budget, biggest contractor (from version 1)
-- Rule 1 and rule 2 (from version 1, unchanged)
-- A seven-flag index adapted from the IMF working paper, using the flags the data allows (stage 3 adds the bid-stage flags)
+- Random, budget sort, repeated budget, biggest contractor (from the rule test)
+- Rule 1 and rule 2 (from the rule test, unchanged)
+- A seven-flag index adapted from the IMF working paper, using the flags the data allows (step 3 adds the bid-stage flags)
 - Logistic regression with L2 penalty
 - Gradient boosted trees
 - One positive-unlabeled variant, bagging over the better of the two learners
 
-What PU adds: PU bagging assumes labeled projects are a random sample of positives. Stage 5 shows they are not. Under that assumption, ranking by the chance of being labeled gives the same order as ranking by the chance of being positive. So PU here reduces variance. It does not correct for how projects were named.
+What PU adds: PU bagging assumes labeled projects are a random sample of positives. step 5 shows they are not. Under that assumption, ranking by the chance of being labeled gives the same order as ranking by the chance of being positive. So PU here reduces variance. It does not correct for how projects were named.
 
 Splits:
 
 1. Grouped by contractor family. Feasible. Most labels sit in three families, so this is a few folds with wide intervals.
-2. Leave one office out. Feasible only if stage 1 passes its gate.
+2. Leave one office out. Feasible only if step 1 passes its gate.
 3. Train early, test later. Feasible only if labels span enough start dates. All current labels start in a two-year window.
-4. Discovery split. Feasible only if stage 1 finds labels after the freeze.
+4. Discovery split. Feasible only if step 1 finds labels after the freeze.
 
 Expect only split 1 to run. The others are listed with the reason when they do not.
 
@@ -100,17 +100,17 @@ Negative control: draw placebo labels that match the real ones on office, year a
 
 Model size stays small. With few labels per family, extra complexity is a risk.
 
-### Stage 3. PhilGEPS bid-stage data
+### Step 3. PhilGEPS bid-stage data
 
 Checked on 3 Dec. The BetterGov PhilGEPS mirror has 18.5 million rows from 2000 to 2025. It lists approved budget, procurement mode, publish date, closing date, award amount, awardee and contract number. It does not list the number of bidders, so a single-bidder flag is not possible.
 
-The pilot in stage 0 decides whether this stage runs in full. Joins go by contract number, then by title, amount and procuring entity. The DPWH contract ID may not match the PhilGEPS contract number, so the pilot may fail.
+The pilot in step 0 decides whether this step runs in full. Joins go by contract number, then by title, amount and procuring entity. The DPWH contract ID may not match the PhilGEPS contract number, so the pilot may fail.
 
 Gate: if fewer than 60% of pool projects match, bid-stage features cover the matched subset only, and the write-up describes who is in it. If fewer than 20% match, the stage ends with a negative note.
 
 Six flags can be built. They are non-competitive procurement mode, short advertisement period, award close to approved budget, winner share of the entity's awards, repeat awardee and late award publication. Each is defined in a file committed before it is scored. The result is an adapted version of the IMF index. It is not a replication.
 
-### Stage 4. Network features
+### Step 4. Network features
 
 Build a graph of offices and contractors from all 248,220 DPWH projects. Join-venture strings link contractors. Features are contractor degree, office dependence on the contractor, k-core number, and how concentrated the contractor's work is across offices.
 
@@ -118,14 +118,14 @@ Leakage rule: features for a project use only projects that started before it. L
 
 Caveat: these features were chosen knowing the labels sit with a few dominant contractors. Outside the family split they can memorize contractor identity. They are reported under the family split only. The Mexico paper reports that network features helped. This repo tests whether that holds here and does not assume it.
 
-### Stage 5. Audit selection
+### Step 5. Audit selection
 
 COA's fraud audit covered every flood control project of Bulacan 1st DEO in the window. Being named depends on what COA reached first and what the press reported. The stage has two analyses.
 
 1. Matched controls. Each labeled project is matched to unlabeled projects of the same office and year with similar budget. A permutation test asks whether a flag score separates labeled projects from their matches. This extends the version 1 within-band test and is the core question of the repo.
 2. Rosenbaum bounds on the matched test from analysis 1. Gamma is the odds that matching missed a hidden factor. For each gamma the bound gives a p value, and the result is the gamma at which the test stops being significant. It bounds selection on unobserved factors. It cannot separate being named from being fraudulent.
 
-### Stage 6. Write-up and release materials
+### Step 6. Write-up and release materials
 
 - Paper of six to eight pages in Markdown with the figures, built by one command.
 - Datasheet for the answer key and a model card for each fitted model.
@@ -134,7 +134,7 @@ COA's fraud audit covered every flood control project of Bulacan 1st DEO in the 
 
 ## Minimum deliverable
 
-Stages 1, 3 and 4 may produce little. The repo still ships stage 2 on the audited pool with the primary endpoint. It also ships the stage 5 matched controls and bounds, the negative control and the write-up. The README says which stages found nothing.
+Steps 1, 3 and 4 may produce little. The repo still ships step 2 on the audited pool with the primary endpoint. It also ships the step 5 matched controls and bounds, the negative control and the write-up. The README says which stages found nothing.
 
 ## Not in this plan
 
@@ -142,7 +142,7 @@ Satellite checking and the evidence-dossier agent. Both are separate projects.
 
 ## Order
 
-Stage 0, stage 1 (timeboxed), stage 2 with stage 5 analysis 1, stage 3, stage 4, stage 5 bounds, stage 6. After each stage Roi gets a plain summary.
+Step 0, step 1 (timeboxed), step 2 with step 5 analysis 1, step 3, step 4, step 5 bounds, step 6. After each step the author gets a plain summary.
 
 ## Risks
 
@@ -150,10 +150,10 @@ Stage 0, stage 1 (timeboxed), stage 2 with stage 5 analysis 1, stage 3, stage 4,
 |---|---|
 | Few labels outside Bulacan 1st DEO | Gates and the minimum deliverable |
 | Extractor errors become labels | Verbatim quote check, human sample, error rate reported |
-| Labels measure naming, not fraud | Stage 5, and the README keeps this at the top |
+| Labels measure naming, not fraud | Step 5, and the README keeps this at the top |
 | Overfitting with few labels | Small models, grouped splits, paired intervals, negative control |
-| Feature choice tuned to known labels | Features motivated by version 1 are listed and called exploratory |
-| PhilGEPS does not join | Pilot in stage 0 and the gate in stage 3 |
+| Feature choice tuned to known labels | Features motivated by the rule test are listed and called exploratory |
+| PhilGEPS does not join | Pilot in step 0 and the gate in step 3 |
 | Naming real contractors | Codes in prose, no names in data files that ship |
 | Cloud cannot reach some hosts | Fetch text through the search tool, run the large download on the Mac |
 

@@ -1,9 +1,9 @@
-"""Stage 2: benchmark on the audited pool, contractor-family split.
+"""Benchmark on the audited pool, contractor-family split.
 
-Usage: python -m flood.stage2 data/raw/dpwh.parquet
-Writes results/stage2.md, results/stage2_groups.csv and assets/stage2_gain.png.
+Usage: python -m flood.run_benchmark data/raw/dpwh.parquet
+Writes results/benchmark.md, results/benchmark_groups.csv and assets/gain_curve.png.
 
-Primary endpoint (fixed in docs/plan-v2.md): the paired difference in tie-aware recall at
+Primary endpoint (fixed in docs/plan.md): the paired difference in tie-aware recall at
 k=50 between the better fitted model and budget sort, under the contractor-family split.
 One-sided sign-flip test over label groups. Every other number is exploratory.
 """
@@ -23,7 +23,7 @@ import pandas as pd
 
 from flood import baselines, bench, rule2, rules
 from flood.features import FEATURES, LEAKY, build_features
-from flood.labels_v2 import load_hand_groups
+from flood.hand_groups import load_hand_groups
 from flood.loader import load_dpwh
 from flood.pool import scoring_pool
 
@@ -160,7 +160,7 @@ def fmt_ci(ci):
 def write(pool, B, res, leak, best, d, p, boot, mde, ctrl, pu_name, G, lf):
     names = [n for n in res]
     out = [
-        "# Stage 2: benchmark on the audited pool",
+        "# Benchmark on the audited pool",
         "",
         "Flags are candidates for review, not findings. COA findings are audit allegations. Unlabeled does not mean clean.",
         "",
@@ -227,12 +227,12 @@ def write(pool, B, res, leak, best, d, p, boot, mde, ctrl, pu_name, G, lf):
     for n in leak:
         out.append(f"| {n} | " + " | ".join(f"{at(leak, n, k).mean():.3f}" for k in (43, 50, 100)) + " |")
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "stage2.md").write_text("\n".join(out) + "\n")
+    (ROOT / "results" / "benchmark.md").write_text("\n".join(out) + "\n")
     rows = []
     for n in names:
         for i, g in enumerate(B.gids):
             rows.append({"method": n, "group_id": g, "family": B.family[g], "found_k50": at(res, n, 50)[i], "found_k100": at(res, n, 100)[i]})
-    pd.DataFrame(rows).to_csv(ROOT / "results" / "stage2_groups.csv", index=False)
+    pd.DataFrame(rows).to_csv(ROOT / "results" / "benchmark_groups.csv", index=False)
 
     fig, ax = plt.subplots(figsize=(6.5, 4))
     ks = list(res["random"]["ks"])
@@ -244,7 +244,7 @@ def write(pool, B, res, leak, best, d, p, boot, mde, ctrl, pu_name, G, lf):
     ax.legend(fontsize=7)
     fig.tight_layout()
     (ROOT / "assets").mkdir(exist_ok=True)
-    fig.savefig(ROOT / "assets" / "stage2_gain.png", dpi=150)
+    fig.savefig(ROOT / "assets" / "gain_curve.png", dpi=150)
     print("\n".join(out))
 
 

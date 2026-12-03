@@ -1,4 +1,4 @@
-"""Matched controls (stage 5, analysis 1): does a flag score separate labeled projects from look-alikes?
+"""Matched controls (analysis 1): does a flag score separate labeled projects from look-alikes?
 
 Each labeled contract is matched to up to m unlabeled pool projects of the same infra year
 whose budget is within 10%. The office is the same for all of them (the pool is one office).
@@ -8,7 +8,7 @@ score minus the mean score of its controls. A group with several candidate contr
 each candidate set the weight 1 / (number of candidates), so every group counts once.
 
 Unlabeled does not mean clean. Controls may hold projects that nobody has audited or reported.
-That pushes the result toward no difference. Rosenbaum bounds (stage 5) address hidden selection.
+That pushes the result toward no difference. Rosenbaum bounds address hidden selection.
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """Rule 2: rule 1 A ranked within budget quartiles.
 
-Pre-registered before any new label was collected or scored. Rule 2 is rule 1
+Fixed in advance in git before any new label was collected or scored. Rule 2 is rule 1
 variant A (award fields only) turned into a within-price-band percentile: the
 pool is cut at its own budget quartiles (no labels used), and each project's
 score is its percentile of rule 1 A inside its band (average rank for ties).

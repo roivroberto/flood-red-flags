@@ -1,7 +1,7 @@
 """Build docs/explorer/index.html: pick a method and a cut-off, see the share of label groups found.
 
 Usage: python -m flood.export_explorer data/raw/dpwh.parquet
-Same primary run as stage 2 (contractor-family split, 300 tie-breaks). One self-contained page, no network calls.
+Same primary run as the benchmark (contractor-family split, 300 tie-breaks). One self-contained page, no network calls.
 """
 
 from __future__ import annotations
@@ -14,10 +14,10 @@ import numpy as np
 
 from flood import bench
 from flood.features import FEATURES, build_features
-from flood.labels_v2 import load_hand_groups
+from flood.hand_groups import load_hand_groups
 from flood.loader import load_dpwh
 from flood.pool import scoring_pool
-from flood.stage2 import ROOT, at, label_free, model_fns
+from flood.run_benchmark import ROOT, at, label_free, model_fns
 
 warnings.filterwarnings("ignore")
 

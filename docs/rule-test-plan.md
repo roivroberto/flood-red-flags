@@ -1,6 +1,6 @@
-# Pre-registered plans
+# Plans for the rule test, fixed before scoring
 
-These three sections are copied word for word from the README, so the record is unchanged. The plans were fixed before scoring. The final paragraph of the last section, Outcome, was added afterwards. For the plain-language summary see the [README](../README.md).
+These sections are the original plans for the rule test, copied word for word from the first README so the record is unchanged. The plans were fixed before scoring. The final paragraph of the last section, Outcome, was added afterwards. For the plain-language summary see the [README](../README.md).
 
 ## Evaluation plan (fixed before any rule is scored)
 

@@ -1,10 +1,10 @@
-# Stage 3: bid-stage flags (exploratory)
+# Bid-stage flags (exploratory)
 
-Flags are candidates for review, not findings. Definitions were fixed before scoring in `docs/bid-stage-flags.md`. Same split, labels and metrics as stage 2. The primary endpoint stays in stage 2.
+Flags are candidates for review, not findings. Definitions were fixed before scoring in `docs/bid-stage-flags.md`. Same split, labels and metrics as the benchmark. The primary endpoint stays in the benchmark.
 
 ## Join coverage
 
-Pool projects matched to a PhilGEPS notice: 96.3% (828 of 860). The plan's gate is 60%, so the full stage runs.
+Pool projects matched to a PhilGEPS notice: 96.3% (828 of 860). The plan's gate is 60%, so the full analysis runs.
 
 | group | projects | matched share |
 |---|---|---|

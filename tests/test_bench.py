@@ -3,7 +3,7 @@ import pandas as pd
 
 from flood import bench
 from flood.matched import build_sets, statistic
-from flood.stage2 import sign_flip_p
+from flood.run_benchmark import sign_flip_p
 
 
 def test_ties_give_random_expectation():

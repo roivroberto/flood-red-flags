@@ -1,6 +1,6 @@
-# Stage 4: network features
+# Network features
 
-## What this stage does
+## What this part does
 
 It builds a graph from all 248,220 DPWH projects. Offices and contractors are the nodes. It then asks whether a contractor's place in that graph helps find the named projects.
 

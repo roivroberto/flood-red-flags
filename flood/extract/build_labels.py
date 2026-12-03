@@ -1,4 +1,4 @@
-"""Build the version 2 answer key candidates from the cached extractions.
+"""Build the answer key candidates from the cached extractions.
 
 Steps: read every cached extraction, drop rows whose quote is not in the source,
 match each row to DPWH contract IDs, merge rows that describe one project, assign a tier.
@@ -8,7 +8,7 @@ Tier 2: named in a COA finding without a stated inspection.
 Tier 3: any other source or finding.
 
 Usage: python -m flood.extract.build_labels data/raw/dpwh.parquet
-Writes data/labels_v2_candidates.csv
+Writes data/extracted_candidates.csv
 """
 
 from __future__ import annotations
@@ -75,6 +75,6 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     df = build(load_dpwh(sys.argv[1]))
-    df.to_csv(Path(ROOT) / "data" / "labels_v2_candidates.csv", index=False)
+    df.to_csv(Path(ROOT) / "data" / "extracted_candidates.csv", index=False)
     print(df["n_candidates"].value_counts().sort_index().to_string())
     print(df["tier"].value_counts().sort_index().to_string())

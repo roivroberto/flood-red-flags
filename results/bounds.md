@@ -1,4 +1,4 @@
-# Stage 5, analysis 2: Rosenbaum bounds (exploratory)
+# Rosenbaum bounds (exploratory)
 
 Flags are candidates for review, not findings. Unlabeled does not mean clean.
 

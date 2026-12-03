@@ -5,7 +5,7 @@ A ranking model for the 860 Bulacan 1st DEO flood control projects in the COA au
 ## Model details
 
 - Type: 50 bags of the logistic model above. Each bag trains on all labeled rows and a random 30% of unlabeled rows as negatives. Unlabeled rows are scored only by bags that did not train on them.
-- Version: repo version 2, 3 December 2026. Code: `flood/bench.py`, `flood/stage2.py`.
+- Version: 3 December 2026. Code: `flood/bench.py`, `flood/run_benchmark.py`.
 - Settings were set in code before the full run, after a three-method smoke run with the same settings. Nothing was tuned on the labels.
 
 ## Intended use
@@ -49,7 +49,7 @@ At k = 50: A: 0 of 16. B: 3.0 of 11. C: 1.0 of 6. Smaller families: 0 of 9. Fami
 - It ranks below budget sort in the top 50.
 - Positive-unlabeled bagging assumes labeled projects are a random sample of positives. They are not, so this variant lowers variance and does not correct for how projects were named.
 - The base learner was picked by the k = 50 point estimate, so this card is exploratory.
-- It fits noise easily. Adding bid-stage or network inputs made it worse (`results/stage3.md`, `results/stage4.md`).
+- It fits noise easily. Adding bid-stage or network inputs made it worse (`results/bid_stage.md`, `results/network.md`).
 
 ## Caveats and ethics
 

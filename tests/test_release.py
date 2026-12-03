@@ -19,8 +19,8 @@ def test_paper_has_no_unfilled_markers():
 
 def test_paper_numbers_match_results():
     body = (ROOT / "docs" / "paper" / "body.md").read_text()
-    s2 = (ROOT / "results" / "stage2.md").read_text()
-    s3 = (ROOT / "results" / "stage3.md").read_text()
+    s2 = (ROOT / "results" / "benchmark.md").read_text()
+    s3 = (ROOT / "results" / "bid_stage.md").read_text()
     checks = [
         ("p of 0.93", "**0.932**", s2),
         ("finds 8.0", "| budget sort | 0.190 |", s2),

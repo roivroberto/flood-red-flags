@@ -1,6 +1,6 @@
-"""Stage 3: do bid-stage flags from PhilGEPS add anything? Usage: python -m flood.stage3 data/raw/dpwh.parquet data/raw/philgeps_bulacan_dpwh.parquet
+"""Do bid-stage flags from PhilGEPS add anything? Usage: python -m flood.run_bidstage data/raw/dpwh.parquet data/raw/philgeps_bulacan_dpwh.parquet
 
-Exploratory. The primary endpoint is in stage 2. Writes results/stage3.md.
+Exploratory. The primary endpoint is in the benchmark. Writes results/bid_stage.md.
 """
 
 from __future__ import annotations
@@ -14,11 +14,11 @@ import pandas as pd
 from flood import bench
 from flood.bidstage import CONT_COLS, FLAG_COLS, bid_features
 from flood.features import FEATURES, build_features
-from flood.labels_v2 import load_hand_groups
+from flood.hand_groups import load_hand_groups
 from flood.loader import load_dpwh
 from flood.matched import build_sets, permutation_p
 from flood.pool import scoring_pool
-from flood.stage2 import K_MAIN, ROOT, at, bootstrap, label_free, model_fns, sign_flip_p
+from flood.run_benchmark import K_MAIN, ROOT, at, bootstrap, label_free, model_fns, sign_flip_p
 
 warnings.filterwarnings("ignore")
 
@@ -47,14 +47,14 @@ def main(dpwh_path: str, ph_path: str) -> None:
     base = at(res, "budget sort", K_MAIN)
 
     out = [
-        "# Stage 3: bid-stage flags (exploratory)",
+        "# Bid-stage flags (exploratory)",
         "",
         "Flags are candidates for review, not findings. Definitions were fixed before scoring in `docs/bid-stage-flags.md`. "
-        "Same split, labels and metrics as stage 2. The primary endpoint stays in stage 2.",
+        "Same split, labels and metrics as the benchmark. The primary endpoint stays in the benchmark.",
         "",
         "## Join coverage",
         "",
-        f"Pool projects matched to a PhilGEPS notice: {BF['matched'].mean():.1%} ({int(BF['matched'].sum())} of {len(pool)}). The plan's gate is 60%, so the full stage runs.",
+        f"Pool projects matched to a PhilGEPS notice: {BF['matched'].mean():.1%} ({int(BF['matched'].sum())} of {len(pool)}). The plan's gate is 60%, so the full analysis runs.",
         "",
         "| group | projects | matched share |",
         "|---|---|---|",
@@ -98,7 +98,7 @@ def main(dpwh_path: str, ph_path: str) -> None:
                     "advertisement days": BF["ad_days"].fillna(BF["ad_days"].median())}.items():
         o, p = permutation_p(v.to_numpy(float), sets, rng)
         out.append(f"| {name} | {o:+.4g} | {p:.3f} |")
-    (ROOT / "results" / "stage3.md").write_text("\n".join(out) + "\n")
+    (ROOT / "results" / "bid_stage.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
 

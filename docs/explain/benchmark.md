@@ -1,6 +1,6 @@
-# Stage 2: the benchmark
+# The benchmark
 
-## What this stage does
+## What this part does
 
 It asks whether a fitted model finds the COA-named projects better than simply sorting the 860 projects by contract size. It also asks whether named projects differ from look-alikes.
 
@@ -32,7 +32,7 @@ The endpoint, the split and the test were fixed in git before any model ran. The
 ## How it could be wrong
 
 - Forty-two groups is few, and groups in one family are not independent. The power note says so.
-- Labels record who got named, not who is guilty. Stage 5 asks how much that matters.
+- Labels record who got named, not who is guilty. The matched controls ask how much that matters.
 - Unlabeled projects may hold unreported problems. That pushes every comparison toward no difference.
-- The matched-control scores were chosen after version 1, so those tests are exploratory.
+- The matched-control scores were chosen after the rule test, so those tests are exploratory.
 - Planned duration could not be used because the file records only the completion date.

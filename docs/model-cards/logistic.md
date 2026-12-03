@@ -5,7 +5,7 @@ A ranking model for the 860 Bulacan 1st DEO flood control projects in the COA au
 ## Model details
 
 - Type: L2 penalty with C = 0.1, balanced class weights, median imputation and standard scaling.
-- Version: repo version 2, 3 December 2026. Code: `flood/bench.py`, `flood/stage2.py`.
+- Version: 3 December 2026. Code: `flood/bench.py`, `flood/run_benchmark.py`.
 - Settings were set in code before the full run, after a three-method smoke run with the same settings. Nothing was tuned on the labels.
 
 ## Intended use
@@ -47,7 +47,7 @@ At k = 50: A: 1.0 of 16. B: 3.0 of 11. C: 1.0 of 6. Smaller families: 0 of 9. Fa
 ## Known failures
 
 - It ranks below budget sort in the top 50.
-- It fits noise easily. Adding bid-stage or network inputs made it worse (`results/stage3.md`, `results/stage4.md`).
+- It fits noise easily. Adding bid-stage or network inputs made it worse (`results/bid_stage.md`, `results/network.md`).
 
 ## Caveats and ethics
 

@@ -1,8 +1,8 @@
-"""The primary answer key for version 2: the 42 hand-built COA groups.
+"""The primary answer key: the 42 hand-built COA groups.
 
 Rows from data/coa_labels.csv (37 groups) and data/coa_labels_holdout.csv (H1 to H5 with a
 contract ID). Each group has one to three candidate contracts. Group ids are strings.
-The pipeline output in data/labels_v2.csv confirms 39 of these and is not used as a label source.
+The pipeline output in data/extracted_labels.csv confirms 39 of these and is not used as a label source.
 """
 
 from __future__ import annotations

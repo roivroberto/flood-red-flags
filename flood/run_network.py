@@ -1,7 +1,7 @@
-"""Stage 4: do buyer-contractor network features help? Usage: python -m flood.stage4 data/raw/dpwh.parquet
+"""Do buyer-contractor network features help? Usage: python -m flood.run_network data/raw/dpwh.parquet
 
 Exploratory, family split only. A feature built from a contractor's history can memorize contractor
-identity under other splits. Writes results/stage4.md.
+identity under other splits. Writes results/network.md.
 """
 
 from __future__ import annotations
@@ -14,12 +14,12 @@ import pandas as pd
 
 from flood import bench
 from flood.features import FEATURES, build_features
-from flood.labels_v2 import load_hand_groups
+from flood.hand_groups import load_hand_groups
 from flood.loader import load_dpwh
 from flood.matched import build_sets, permutation_p
 from flood.network import NET_COLS, network_features
 from flood.pool import scoring_pool
-from flood.stage2 import K_MAIN, ROOT, at, bootstrap, label_free, model_fns, sign_flip_p
+from flood.run_benchmark import K_MAIN, ROOT, at, bootstrap, label_free, model_fns, sign_flip_p
 
 warnings.filterwarnings("ignore")
 
@@ -42,7 +42,7 @@ def main(path: str) -> None:
     base = at(res, "budget sort", K_MAIN)
     rng = np.random.default_rng(4)
     out = [
-        "# Stage 4: network features (exploratory)",
+        "# Network features (exploratory)",
         "",
         "Flags are candidates for review, not findings. Graph built from all 248,220 DPWH projects. Each project's features use only projects that started before its start month. "
         "Contractor-family split only, because these features can memorize contractor identity under other splits.",
@@ -65,7 +65,7 @@ def main(path: str) -> None:
     for c in NET_COLS:
         o, p = permutation_p(N[c].fillna(N[c].median()).to_numpy(float), sets, rng)
         out.append(f"| {c} | {o:+.4g} | {p:.3f} |")
-    (ROOT / "results" / "stage4.md").write_text("\n".join(out) + "\n")
+    (ROOT / "results" / "network.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
 

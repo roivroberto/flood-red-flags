@@ -1,6 +1,6 @@
-# Stage 6: write-up and release materials
+# Write-up and release materials
 
-## What this stage adds
+## What this part adds
 
 - `docs/paper.md`, a short paper built by `python -m flood.make_paper` from `docs/paper/body.md` and the result files.
 - `docs/datasheet.md` for the answer key and `docs/model-cards/` for each fitted model.
@@ -9,7 +9,7 @@
 
 ## How the paper is built
 
-The prose sits in one file. Lines such as `{{section:results/stage2.md#Primary endpoint}}` pull tables straight from the result files. A change to a result flows into the paper on the next build. A test checks that the numbers quoted in the prose appear in the result files.
+The prose sits in one file. Lines such as `{{section:results/benchmark.md#Primary endpoint}}` pull tables straight from the result files. A change to a result flows into the paper on the next build. A test checks that the numbers quoted in the prose appear in the result files.
 
 ## The hashed key
 

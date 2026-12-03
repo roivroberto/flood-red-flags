@@ -1,6 +1,6 @@
-"""Stage 5, analysis 2: Rosenbaum bounds on the matched-control test. Usage: python -m flood.stage5 data/raw/dpwh.parquet data/raw/philgeps_bulacan_dpwh.parquet
+"""Rosenbaum bounds on the matched-control test. Usage: python -m flood.run_bounds data/raw/dpwh.parquet data/raw/philgeps_bulacan_dpwh.parquet
 
-Writes results/stage5.md. Exploratory: the scores were chosen after seeing version 1 results.
+Writes results/bounds.md. Exploratory: the scores were chosen after seeing the rule test results.
 """
 
 from __future__ import annotations
@@ -13,13 +13,13 @@ import pandas as pd
 from flood import rule2, rules
 from flood.bidstage import bid_features
 from flood.features import build_features
-from flood.labels_v2 import load_hand_groups
+from flood.hand_groups import load_hand_groups
 from flood.loader import load_dpwh
 from flood.matched import build_sets
 from flood.network import network_features
 from flood.pool import scoring_pool
 from flood.rosenbaum import critical_gamma
-from flood.stage2 import ROOT
+from flood.run_benchmark import ROOT
 
 
 def main(dpwh_path: str, ph_path: str) -> None:
@@ -46,7 +46,7 @@ def main(dpwh_path: str, ph_path: str) -> None:
     }
     rng = np.random.default_rng(8)
     out = [
-        "# Stage 5, analysis 2: Rosenbaum bounds (exploratory)",
+        "# Rosenbaum bounds (exploratory)",
         "",
         "Flags are candidates for review, not findings. Unlabeled does not mean clean.",
         "",
@@ -64,7 +64,7 @@ def main(dpwh_path: str, ph_path: str) -> None:
             out.append(f"| {s} | {p1:.3f} | {'never' if np.isinf(gc) else gc} |")
         out.append("")
     out.append("The 'budget (check)' row should show no effect, because matching holds budget nearly fixed.")
-    (ROOT / "results" / "stage5.md").write_text("\n".join(out) + "\n")
+    (ROOT / "results" / "bounds.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
 

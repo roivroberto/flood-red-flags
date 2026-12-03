@@ -1,6 +1,6 @@
-# Stage 3: bid-stage flags from PhilGEPS
+# Bid-stage flags from PhilGEPS
 
-## What this stage does
+## What this part does
 
 It adds flags from the bidding record, such as how long a contract was advertised. It asks whether they find the named projects.
 
@@ -27,6 +27,6 @@ The flags came from published practice and the data allowed, and the definitions
 ## How it could be wrong
 
 - The 7 day cut-offs rest on the author's reading of the procurement rules, not a checked legal text.
-- The dominant winner flag was motivated by version 1, so a good score there is exploratory.
+- The dominant winner flag was motivated by the rule test, so a good score there is exploratory.
 - PhilGEPS gives one office. The result says nothing about other offices.
 - The p-values are not adjusted for the number of methods compared.
