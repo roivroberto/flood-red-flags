@@ -52,11 +52,11 @@ The better fitted model finds three groups fewer than budget sort. The data coul
 
 {{section:results/benchmark.md#Recall by method (exploratory)}}
 
-![Groups found in the top 50 and top 100 by each method. The size sort finds 8.0 in the top 50 and no fitted model beats it there.](../../assets/main.png)
+![Groups found in the top 50 and top 100 by each method. The size sort finds 8.0 in the top 50 and no fitted model beats it there.](../assets/main.png)
 
 At the top 100, PU bagging finds 19.0 groups against 14.0 for the size sort. The primary test was fixed at the top 50, so that gap is a lead. At the top 50 the same model finds 4.0.
 
-![Groups found in the top 50 by contractor family held out of training.](../../assets/by_family.png)
+![Groups found in the top 50 by contractor family held out of training.](../assets/by_family.png)
 
 Most groups found sit in Contractor A and Contractor C. Rule 1 finds 4.8 of the 6 Contractor C groups and none elsewhere, so it behaves like a contractor flag.
 
@@ -66,7 +66,7 @@ Most groups found sit in Contractor A and Contractor C. Rule 1 finds 4.8 of the 
 
 With placebo labels matched on year and budget, the models do about as well as on the real labels. Nothing separates the real result from chance.
 
-![Real result against 200 placebo label sets for each fitted model.](../../assets/placebo.png)
+![Real result against 200 placebo label sets for each fitted model.](../assets/placebo.png)
 
 ### 4.4 Leakage check
 
