@@ -1,6 +1,6 @@
 name: pages
 # Publishes only docs/explorer/index.html: a static page with aggregate curves and no contractor names.
-# Pages Source is set to "GitHub Actions". The site redeploys when the explorer page changes.
+# Pages Source is set to "GitHub Actions". The site redeploys when the explorer page or this file changes.
 on:
   push:
     branches: [main]
