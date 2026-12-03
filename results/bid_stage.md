@@ -4,7 +4,7 @@ Flags are candidates for review, not findings. Definitions were fixed before sco
 
 ## Join coverage
 
-Pool projects matched to a PhilGEPS notice: 96.3% (828 of 860). The plan's gate is 60%, so the full analysis runs.
+Pool projects matched to a PhilGEPS notice: 96.3% (828 of 860). The analysis plan's gate is 60%, so the full analysis runs.
 
 | group | projects | matched share |
 |---|---|---|

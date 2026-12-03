@@ -1,7 +1,7 @@
 # Within-band test
 
 - Scoring pool: 860 projects; labeled projects (all candidate contracts of label groups) in the pool: 45
-- Bands: budget quartiles of the pool; second stratum Contractor A family only. Fixed in advance in git (docs/rule-test-plan.md) before this run.
+- Bands: budget quartiles of the pool; second stratum Contractor A family only. Fixed in advance, as the analysis plan (docs/analysis-plan.md) records, before this run.
 - Statistic: mean rank percentile of labeled projects within the stratum (1 = ranked first, about 0.5 at random), one-sided permutation p over 10,000 permutations of which projects are labeled.
 - Cells with fewer than 5 labeled projects are small; read them as descriptive only.
 

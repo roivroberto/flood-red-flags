@@ -6,7 +6,7 @@ No difference found. Philippine auditors named a set of flood control projects a
 
 ## 1. Question
 
-Public tools flag many flood control projects as suspicious. A long flag list is hard to check against anything. A better question is whether flags land on projects that auditors have already examined and named. The study answers it in three steps. First, two simple rules were fixed in git and tested on the first 37 groups. They did no better than random picks, and a sort by contract size did better. Second, a benchmark on all 42 groups, the 37 plus five found later, tests fitted models on a fair split. Third, matched controls, bid-stage flags and network features look for any signal and ask how projects came to be named.
+Public tools flag many flood control projects as suspicious. A long flag list is hard to check against anything. A better question is whether flags land on projects that auditors have already examined and named. The study answers it in three steps. First, two simple rules were written down before scoring and tested on the first 37 groups. They did no better than random picks, and a sort by contract size did better. Second, a benchmark on all 42 groups, the 37 plus five found later, tests fitted models on a fair split. Third, matched controls, bid-stage flags and network features look for any signal and ask how projects came to be named.
 
 Terms. COA is the Commission on Audit. DPWH is the Department of Public Works and Highways. A COA finding is an allegation in an audit report, not a court ruling. Contractors appear as codes.
 
@@ -28,9 +28,9 @@ Baselines: random order, budget sort, repeated budget, biggest contractor, and t
 
 **Metrics.** Recall at k of 43 (5% of the pool), 50 and 100, with ties broken at random and averaged over 300 tie-breaks. Average precision is reported against the random level.
 
-**Primary endpoint, fixed in git before any model ran.** The endpoint is a paired difference in recall at k = 50. It compares the better fitted model with budget sort under the family split. The test flips the sign of each group's paired difference. It accounts for choosing the better of two models. A bootstrap resamples label groups and refits each model on every draw.
+**Primary endpoint, fixed in git before any model ran** (commits in [the analysis plan](../../docs/analysis-plan.md)). The endpoint is a paired difference in recall at k = 50. It compares the better fitted model with budget sort under the family split. The test flips the sign of each group's paired difference. It accounts for choosing the better of two models. A bootstrap resamples label groups and refits each model on every draw.
 
-**Chosen after the plan, before the full run.** The plan did not fix the fold layout, model settings, tie-break count or bootstrap size. They were set in code before the full benchmark ran, after a three-method smoke run with the same settings. [The change log](../../results/change_log.md) records this.
+**Chosen after the plan, before the full run.** [The analysis plan](../../docs/analysis-plan.md) did not fix the fold layout, model settings, tie-break count or bootstrap size. They were set in code before the full benchmark ran, after a three-method smoke run with the same settings. [The change log](../../results/change_log.md) records this.
 
 **Everything else is exploratory.** That includes every other row of every table.
 
@@ -106,7 +106,7 @@ The null result has three possible readings. The flags may carry no information.
 
 ## 6. Related work
 
-The UP NCPAG GRIT Laboratory's [FAIL Checker](https://zenodo.org/records/17515640) flags about 9 in 10 of nearly 10,000 DPWH flood control projects as potentially anomalous (record of 27 October 2025). A list that long is hard to check. The bid-stage index follows the seven red flags in an [IMF working paper on corruption vulnerabilities in procurement](https://www.elibrary.imf.org/view/journals/001/2022/094/article-A001-en.xml) (Abdou, Basdevant, Dávid-Barrett and Fazekas, 2022). A [2026 study of Mexican procurement](https://doi.org/10.1038/s41598-026-48873-w) (Medina-Hernández, Kertész and Fazekas) trained positive-unlabeled models on sanctioned suppliers. It found network features the most important. Here, bid-stage and network inputs did not improve the models, against a small set of named projects in one office.
+The UP NCPAG GRIT Laboratory's [FAIL Checker](https://zenodo.org/records/17515640) flags about 9 in 10 of nearly 10,000 DPWH flood control projects as potentially anomalous. Its record is dated 27 October 2025. A list that long is hard to check. The bid-stage index follows the seven red flags in an [IMF working paper on corruption vulnerabilities in procurement](https://www.elibrary.imf.org/view/journals/001/2022/094/article-A001-en.xml) (Abdou, Basdevant, Dávid-Barrett and Fazekas, 2022). A [2026 study of Mexican procurement](https://doi.org/10.1038/s41598-026-48873-w) (Medina-Hernández, Kertész and Fazekas) trained positive-unlabeled models on sanctioned suppliers. It found network features the most important. Here, bid-stage and network inputs did not improve the models, against a small set of named projects in one office.
 
 ## 7. Reproduce
 
@@ -123,6 +123,6 @@ Raw data and private files are not in the repo. Get the DPWH parquet and the Phi
 | Rosenbaum bounds | `python -m flood.run_bounds DPWH PHILGEPS` | `results/bounds.md` | 100,000 draws at Gamma 1 |
 | This paper | `python -m flood.make_paper` | `docs/paper.md` | 1 |
 
-A re-run of all of these on 3 December 2026 reproduced the committed result files exactly. Each part has [a plain explanation](../../docs/explain/).
+A re-run of all of these on 3 December 2026 reproduced the committed result files exactly.
 
 The contractor key built at `data/contractor_key.csv` is hashed and kept out of the repo. Hashing hides names. It does not make a contractor anonymous. PhilGEPS contractor IDs are short numbers, so anyone can hash every possible ID and match the key, with no data file needed. Publishing it would let a reader recover which real contractor each code stands for.

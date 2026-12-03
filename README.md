@@ -29,13 +29,13 @@ Audits and news coverage probably favor large contracts, so a label built from t
 
 The pool is the 860 flood control projects of the Bulacan 1st District Engineering Office in the COA audit window, July 2022 to May 2025. The answer key is 42 groups of candidate contracts named in news coverage of COA audit reports. The first 37 groups were built before any rule was scored, and five came later. A group counts as found if its best ranked candidate is in the top k.
 
-Two rules, four baselines and three fitted models each rank every project. A model never ranks projects of a contractor family it trained on. The primary test was fixed in git before any model ran. It is the paired difference between the best fitted model and the size sort at the top 50. Everything else is exploratory. A negative control with 200 placebo label sets, a leakage check and matched controls with sensitivity bounds test the result.
+Two rules, four baselines and three fitted models each rank every project. A model never ranks projects of a contractor family it trained on. The primary test was fixed in git before any model ran, as [the analysis plan](docs/analysis-plan.md) shows. It is the paired difference between the best fitted model and the size sort at the top 50. Everything else is exploratory. A negative control with 200 placebo label sets, a leakage check and matched controls with sensitivity bounds test the result.
 
 ![Groups found in the top 50 by contractor family held out of training. Most groups found sit in Contractor A and Contractor C.](assets/by_family.png)
 
 ## Read more
 
-Start with [the full paper](docs/paper.md), or try [the interactive explorer](https://roivroberto.github.io/flood-red-flags/). The [plain explanations](docs/explain/) cover each part of the analysis, and [the methods page](docs/methods.md) defines every rule and baseline. The [answer key datasheet](docs/datasheet.md) and the [model card](docs/model-card.md) describe the data and the models. The plans written before the analysis are [the rule test plan](docs/rule-test-plan.md) and [the study plan](docs/plan.md). [The change log](results/change_log.md) lists every change made after seeing results.
+Start with [the full paper](docs/paper.md), or try [the interactive explorer](https://roivroberto.github.io/flood-red-flags/). [The methods page](docs/methods.md) defines every rule and baseline. [The answer key datasheet](docs/datasheet.md) and [the model card](docs/model-card.md) describe the data and the models. [The analysis plan](docs/analysis-plan.md) shows what was fixed before each analysis, and [the change log](results/change_log.md) lists every change made after seeing results.
 
 ## Run it
 
@@ -69,7 +69,7 @@ flood/      code: loader, pool, rules, baselines, models, analyses, figures
 tests/      unit tests
 results/    generated tables and the change log (see results/README.md)
 data/       answer key, its sources, and build output
-docs/       paper, plan, method definitions, datasheet, model card, explainers, explorer
+docs/       paper, analysis plan, method definitions, datasheet, model card, explorer
 assets/     figures
 ```
 

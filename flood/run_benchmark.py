@@ -3,7 +3,7 @@
 Usage: python -m flood.run_benchmark data/raw/dpwh.parquet
 Writes results/benchmark.md, results/benchmark_groups.csv and assets/gain_curve.png.
 
-Primary endpoint (fixed in docs/plan.md): the paired difference in tie-aware recall at
+Primary endpoint (fixed in advance, see docs/analysis-plan.md): the paired difference in tie-aware recall at
 k=50 between the better fitted model and budget sort, under the contractor-family split.
 One-sided sign-flip test over label groups. Every other number is exploratory.
 """

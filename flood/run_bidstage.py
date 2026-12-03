@@ -54,7 +54,7 @@ def main(dpwh_path: str, ph_path: str) -> None:
         "",
         "## Join coverage",
         "",
-        f"Pool projects matched to a PhilGEPS notice: {BF['matched'].mean():.1%} ({int(BF['matched'].sum())} of {len(pool)}). The plan's gate is 60%, so the full analysis runs.",
+        f"Pool projects matched to a PhilGEPS notice: {BF['matched'].mean():.1%} ({int(BF['matched'].sum())} of {len(pool)}). The analysis plan's gate is 60%, so the full analysis runs.",
         "",
         "| group | projects | matched share |",
         "|---|---|---|",

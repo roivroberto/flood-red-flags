@@ -1,4 +1,4 @@
-"""Evaluate baselines and rule 1 against COA label groups, per the README plan.
+"""Evaluate baselines and rule 1 against COA label groups, per the analysis plan.
 
 Usage: python -m flood.evaluate data/raw/dpwh.parquet
 

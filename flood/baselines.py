@@ -42,6 +42,6 @@ def contractor_list(pool: pd.DataFrame) -> pd.Series:
 
 
 def repeat_budget_exact(pool: pd.DataFrame) -> pd.Series:
-    """Other pool projects in the same office with exactly the same budget (the README plan's version)."""
+    """Other pool projects in the same office with exactly the same budget (the analysis plan's version)."""
     key = pd.DataFrame({"office": pool["province"], "b": pool["budget"]})
     return (key.groupby(["office", "b"], dropna=False)["b"].transform("size") - 1).astype(float)

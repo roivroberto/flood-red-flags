@@ -59,7 +59,7 @@ def main() -> None:
     hand = load_hand(ROOT / "data" / "coa_labels.csv")
     hold = load_hand(ROOT / "data" / "coa_labels_holdout.csv")
     res = {"original 37 groups": check(cands, hand), "5 holdout groups": check(cands, hold)}
-    lines = ["# Extractor consistency check", "", "A consistency check, not a validation. See `docs/plan.md`, label pipeline, step 6.", ""]
+    lines = ["# Extractor consistency check", "", "A consistency check, not a validation. The extractor was written after the hand labels, so a pass shows only that known rows reappear.", ""]
     for name, r in res.items():
         lines.append(f"## {name}")
         lines += [f"- {k.replace('_', ' ')}: {v}" for k, v in r.items()]

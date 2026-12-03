@@ -1,6 +1,6 @@
 # Extractor consistency check
 
-A consistency check, not a validation. See `docs/plan.md`, label pipeline, step 6.
+A consistency check, not a validation. The extractor was written after the hand labels, so a pass shows only that known rows reappear.
 
 ## original 37 groups
 - hand groups: 37
